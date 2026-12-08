@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>THE BRIDGE | 퍼미션 마케팅 전문기업 더브릿지 (시안)</title>
+<meta name="description" content="현장 수집, 동의서 검수, 2차 확인, 데이터 배정까지 체계적으로 운영하는 퍼미션 마케팅 전문기업 더브릿지 메인 시안">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Marcellus&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sym-bridge" viewBox="0 0 56 32">
+    <path d="M2 22 C8 21 11 14 14 5 C22 27 34 27 42 5 C45 14 48 21 54 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M14 3 V29 M42 3 V29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M2 25 H54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M21 17 V25 M28 21 V25 M35 17 V25" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="sym-play" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M10 8 L16 12 L10 16 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="header" id="header">
+    <div class="head_in">
+      <div class="bor_box">
+        <h1 class="logo">
+          <a href="#home" data-move aria-label="THE BRIDGE 홈">
+            <svg class="logo_sym" aria-hidden="true"><use href="#sym-bridge"/></svg>
+            <span class="logo_txt">THE BRIDGE</span>
+            <span class="logo_sub">PERMISSION MARKETING</span>
+          </a>
+        </h1>
+        <div class="menu">
+          <ul class="lef">
+            <li><a href="#home" data-move>HOME</a></li>
+            <li><a href="#about" data-move>ABOUT US</a></li>
+            <li><a href="#business" data-move>BUSINESS</a></li>
+          </ul>
+          <div class="rig">
+            <ul>
+              <li><a href="#process" data-move>PROCESS</a></li>
+              <li><a href="#security" data-move>SECURITY</a></li>
+              <li><a href="#partnership" data-move>PARTNERSHIP</a></li>
+            </ul>
+            <button type="button" class="login" aria-label="파트너 로그인 (시안에서는 동작하지 않습니다)">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.3 7V5a2.7 2.7 0 0 1 5.4 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span>파트너 로그인</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" class="nav_btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="모바일 메뉴">
+      <ul>
+        <li><a href="#home" data-move>HOME</a></li>
+        <li><a href="#about" data-move>ABOUT US</a></li>
+        <li><a href="#business" data-move>BUSINESS</a></li>
+        <li><a href="#process" data-move>PROCESS</a></li>
+        <li><a href="#security" data-move>SECURITY</a></li>
+        <li><a href="#partnership" data-move>PARTNERSHIP</a></li>
+      </ul>
+      <button type="button" class="nav_login">파트너 로그인</button>
+      <div class="nav_logo"><svg aria-hidden="true"><use href="#sym-bridge"/></svg><span>THE BRIDGE</span></div>
+    </nav>
+  </header>
+
+  <!-- 영상 팝업 -->
+  <div class="vd_pop" id="film" role="dialog" aria-modal="true" aria-label="현장 영상" hidden>
+    <div class="dim" data-close></div>
+    <div class="area">
+      <button type="button" class="close" data-close aria-label="닫기"><span></span><span></span></button>
+      <div class="vd">
+        <video id="film_vd" src="assets/hero.mp4" poster="assets/hero.jpg" controls loop muted playsinline preload="none"></video>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="vis" id="home">
+      <div class="vd">
+        <video id="vis_vd" poster="assets/hero.jpg" autoplay muted loop playsinline preload="auto">
+          <source src="assets/hero.mp4" type="video/mp4">
+        </video>
+        <div class="shade"></div>
+      </div>
+      <div class="txt">
+        <div class="box" id="vis_box">
+          <div class="t1"><span>The Bridge of</span></div>
+          <div class="t2"><p>PERMISSION</p><p>DATA</p></div>
+          <div class="t3">
+            <span>
+              <em>The First Step is <i>Consent</i></em>
+              <strong>동의에서 시작해 신뢰로 전달하는 퍼미션 마케팅</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="film_btn">
+        <button type="button" id="film_open">
+          <span>FIELD FILM</span>
+          <svg aria-hidden="true"><use href="#sym-play"/></svg>
+        </button>
+      </div>
+      <div class="quick_btn">
+        <ul>
+          <li><a href="#partnership" data-move>CONTACT</a></li>
+          <li><a href="#partnership" data-move>제휴 문의</a></li>
+          <li class="co"><a href="#process" data-move><svg aria-hidden="true"><use href="#sym-play"/></svg><span>PROCESS 한눈에 보기</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section class="main1" id="about">
+      <div class="small_tit">ABOUT US</div>
+      <div class="t1 mo" data-trigger="0.8">
+        <dl>
+          <dt>Permission Marketing by</dt>
+          <dd><svg aria-hidden="true"><use href="#sym-bridge"/></svg><span>THE BRIDGE</span></dd>
+        </dl>
+      </div>
+      <div class="box mo" data-trigger="0.8">
+        <div class="build">
+          <svg id="bridge_svg" viewBox="0 0 640 200" fill="none" stroke="currentColor" aria-hidden="true">
+            <g class="cables" stroke-width="1"></g>
+            <path class="main_cable" d="M0 150 Q110 132 180 24 Q320 262 460 24 Q530 132 640 150" stroke-width="2.2"/>
+            <g stroke-width="5" stroke-linecap="square">
+              <path d="M172 20 V200 M188 20 V200 M452 20 V200 M468 20 V200"/>
+            </g>
+            <g stroke-width="2.5">
+              <path d="M168 20 H192 M172 52 H188 M172 96 H188 M448 20 H472 M452 52 H468 M452 96 H468"/>
+            </g>
+            <path d="M0 154 H640" stroke-width="5"/>
+            <path d="M0 164 H640" stroke-width="1.2"/>
+            <g class="accent"><circle cx="180" cy="12" r="3.2"/><circle cx="460" cy="12" r="3.2"/></g>
+          </svg>
+        </div>
+        <div class="line"></div>
+      </div>
+      <div class="t2 mo" data-trigger="0.8">
+        <dl>
+          <dt><span>더브릿지는 고객의 자발적인 동의에서 <br class="__m">출발하는 퍼미션 마케팅 전문기업입니다</span></dt>
+          <dd>
+            <p><span>아파트 입주박람회와 오프라인 행사 현장에서 <br class="__m">개인정보 수집·이용 동의를 직접 받고,</span></p>
+            <p><span>동의서 검수와 전화 확인을 마친 정보만 <br class="__m">협력사에 배정해 전달합니다.</span></p>
+          </dd>
+        </dl>
+      </div>
+      <div class="copy mo" data-trigger="0.8">
+        <svg aria-hidden="true"><use href="#sym-bridge"/></svg>
+        <p>COLLECT · REVIEW · VERIFY · ASSIGN</p>
+        <p>PERMISSION MARKETING, THE BRIDGE</p>
+      </div>
+      <div class="ver_txt mo" data-trigger="0.8"><span>ABOUT US</span></div>
+    </section>
+
+    <section class="main2">
+      <div class="cg">
+        <div class="img ph ph_sky">
+          <img src="assets/about.jpg" alt="" data-parallax>
+        </div>
+        <dl class="mo" data-trigger="0.8">
+          <dt>Our Philosophy</dt>
+          <dd><i>Consent</i> First</dd>
+        </dl>
+        <div class="ori">* 시안용 이미지로, 실제 행사 현장과 다를 수 있습니다.</div>
+      </div>
+      <div class="txt mo" data-trigger="0.9">
+        <div class="name">PHILOSOPHY</div>
+        <dl>
+          <dt><p><span>동의받지 않은 정보는 다루지 않습니다</span></p></dt>
+          <dd>
+            <p><span>철학 : 자발적인 동의가 모든 일의 시작 <em>|</em> <br class="__m">원칙 : 동의한 목적과 범위 안에서만 활용 <em>|</em> <br class="__m">비전 : 고객과 기업을 잇는 믿을 수 있는 다리</span></p>
+            <p><span><b data-sample>누적 행사 000회</b> <em>|</em> <b data-sample>협력사 00곳</b> <em>|</em> <b data-sample>검수 동의서 000,000건</b></span></p>
+          </dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section class="main3" id="business">
+      <div class="small_tit mo" data-trigger="0.9"><span>BUSINESS · DATA OPERATION</span></div>
+      <h2 class="tit mo" data-trigger="0.8">From Paper <i>to Data</i></h2>
+      <div class="img_box">
+        <div class="slider mo" id="compare" data-trigger="0.7" style="--pos:50%">
+          <div class="img after ph ph_data">
+            <img src="assets/business-after.jpg" alt="검수를 마치고 정리된 데이터 화면">
+            <span class="tag tag_r">검수를 마친 데이터</span>
+          </div>
+          <div class="img before ph ph_paper">
+            <img src="assets/business-before.jpg" alt="행사 현장에서 받은 동의서">
+            <span class="tag tag_l">현장에서 받은 동의서</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span><em></em></span></div>
+          <input type="range" min="0" max="100" value="50" id="compare_range" aria-label="동의서와 데이터 화면 비교 슬라이더">
+        </div>
+        <div class="ver_txt mo" data-trigger="0.8"><span>BUSINESS · DATA OPERATION</span></div>
+      </div>
+      <div class="txt mo" data-trigger="0.8">
+        <div class="t1"><p><span>퍼미션 DB 마케팅, <br class="__m">그 운영의 기준</span></p></div>
+        <div class="t2"><p><span>현장에서 받은 동의를 쓸 수 있는 데이터로</span></p></div>
+        <div class="t3">
+          <p><span>입주박람회와 오프라인 행사에서 고객이 직접 작성한 <br class="__m">개인정보 수집·이용 동의서를 받습니다.</span></p>
+          <p><span>받은 동의서는 한 장씩 검수하고, 전화로 한 번 더 확인한 뒤 <br class="__m">데이터로 정리합니다.</span></p>
+          <p><span>더브릿지는 판매가 아니라 수집, 검수, 관리, 활용의 <br class="__m">전 과정을 운영합니다.</span></p>
+        </div>
+      </div>
+      <div class="ori">* 가운데 막대를 좌우로 움직여 보세요. 화면은 이해를 돕기 위한 시안용 이미지입니다.</div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="main4" id="process">
+      <div class="cg mo" data-trigger="0.4">
+        <div class="img ph ph_hall">
+          <div class="par" data-parallax>
+            <span class="before"><img src="assets/process-day.jpg" alt=""></span>
+            <span class="after"><img src="assets/process-night.jpg" alt=""></span>
+          </div>
+          <div class="veil"></div>
+        </div>
+        <div class="t mo" data-trigger="0.8">
+          <dl>
+            <dt>Real <i>Permission</i> Process</dt>
+            <dd>
+              <small>ON SITE</small>
+              <p>FIELD COLLECTION</p>
+              <p class="k">현장 수집</p>
+              <p>CONSENT FORM REVIEW</p>
+              <p class="k">동의서 검수</p>
+              <small>BACK OFFICE</small>
+              <p>SECOND VERIFICATION CALL</p>
+              <p class="k">2차 확인</p>
+              <p>DATA ASSIGNMENT</p>
+              <p class="k">데이터 배정</p>
+            </dd>
+          </dl>
+        </div>
+        <div class="ori">* 시안용 이미지로, 실제 행사 현장과 다를 수 있습니다.</div>
+      </div>
+      <div class="txt mo" data-trigger="0.8">
+        <div class="t1"><p><span>수집에서 배정까지, 하나의 흐름</span></p></div>
+        <div class="t2"><p><span>현장 수집 → 동의서 검수 → 2차 확인 → 데이터 배정</span></p></div>
+        <div class="t3">
+          <p>
+            더브릿지의 데이터는 네 단계를 모두 거쳐야 협력사에 전달됩니다.<br>
+            어느 한 단계라도 통과하지 못한 정보는 <br class="__m">다음 단계로 넘어가지 않습니다.
+          </p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="mo" data-trigger="0.9">
+          <div class="in">
+            <em>01</em>
+            <strong>현장 수집</strong>
+            <small>FIELD COLLECTION</small>
+            <p>입주박람회와 행사 부스에서 수집 목적과 이용 범위를 안내하고, 고객이 직접 동의서를 작성합니다.</p>
+          </div>
+        </li>
+        <li class="mo" data-trigger="0.9">
+          <div class="in">
+            <em>02</em>
+            <strong>동의서 검수</strong>
+            <small>CONSENT FORM REVIEW</small>
+            <p>서명과 필수 항목, 동의 범위를 한 장씩 확인하고 미비한 동의서는 데이터에서 제외합니다.</p>
+          </div>
+        </li>
+        <li class="mo" data-trigger="0.9">
+          <div class="in">
+            <em>03</em>
+            <strong>2차 확인</strong>
+            <small>SECOND VERIFICATION CALL</small>
+            <p>전화로 본인 여부와 동의 내용을 한 번 더 확인하고, 확인 통화는 녹취로 남깁니다.</p>
+          </div>
+        </li>
+        <li class="mo" data-trigger="0.9">
+          <div class="in">
+            <em>04</em>
+            <strong>데이터 배정</strong>
+            <small>DATA ASSIGNMENT</small>
+            <p>확인을 마친 정보만 동의한 목적에 맞는 협력사에 배정하고 전달 이력을 기록합니다.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="icon"><svg aria-hidden="true"><use href="#sym-bridge"/></svg></div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="main5" id="security">
+      <div class="cg">
+        <div class="img ph ph_vault">
+          <img src="assets/security.jpg" alt="" data-parallax>
+          <div class="veil"></div>
+        </div>
+        <dl class="mo" data-trigger="0.8">
+          <dt>Proven Protection</dt>
+          <dd>
+            동의받은 정보만, 약속한 기간만, <br>
+            정해진 담당자에게만 전달합니다
+          </dd>
+        </dl>
+        <div class="f_b">
+          <a href="#system" data-move>
+            <span>PARTNER SYSTEM</span>
+            <svg aria-hidden="true"><use href="#sym-play"/></svg>
+          </a>
+        </div>
+        <div class="logo mo" data-trigger="0.8">
+          <svg aria-hidden="true"><use href="#sym-bridge"/></svg>
+          <span>THE<br>BRIDGE</span>
+        </div>
+      </div>
+      <div class="area" id="system">
+        <div class="box box1">
+          <div class="txt mo" data-trigger="0.8">
+            <dl>
+              <dt>Managed by</dt>
+              <dd>DATA POLICY</dd>
+            </dl>
+            <div class="t1"><p>개인정보 보호와 데이터 관리 체계</p></div>
+            <div class="t2"><p>관리 원칙</p></div>
+            <div class="t3">
+              <p>수집 목적과 이용 범위를 동의서에 분명히 적습니다</p>
+              <p>검수와 2차 확인을 마친 정보만 전달합니다</p>
+              <p>거래처별로 접근 권한을 나누고 다운로드 이력을 남깁니다</p>
+              <p>보유기간이 끝난 정보는 정해진 절차에 따라 파기합니다</p>
+            </div>
+          </div>
+        </div>
+        <div class="box box2 mo" data-trigger="0.8">
+          <div class="txt mo" data-trigger="0.8">
+            <dl>
+              <dt>Operated on</dt>
+              <dd>PARTNER SYSTEM</dd>
+            </dl>
+            <div class="t1"><p>협력사 전용 업무 시스템</p></div>
+            <div class="t2"><p>주요 기능</p></div>
+            <div class="t3">
+              <p>거래처별 계정과 권한 분리로 배정받은 데이터만 열람</p>
+              <p>엑셀 DB 업·다운로드와 녹취 파일 관리</p>
+              <p>다운로드 이력, 보유기간·파기 관리까지 한 곳에서</p>
+            </div>
+            <ul class="feat mo" data-trigger="0.9">
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12" r="4.5"/><path d="M7 26c1.2-5 4.6-7.5 9-7.5s7.800 2.500 9 7.500"/></svg><span>거래처 계정</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="14" width="16" height="11" rx="1.500"/><path d="M11.500 14v-3.500a4.500 4.500 0 0 1 9 0V14M16 18.500v2.500"/></svg><span>권한 분리</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6.500" y="7" width="19" height="18" rx="1.500"/><path d="M6.500 13h19M6.500 19h19M13 7v18M19.500 7v18"/></svg><span>엑셀 DB</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16v0M10 12v8M14 8v16M18 11v10M22 6v20M26 13v6"/></svg><span>녹취 관리</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9.500"/><path d="M16 10.500V16l4 2.500"/></svg><span>다운로드 이력</span></li>
+              <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10h16M13 10V7h6v3M10 10l1 15.500h10L22 10M14 14v8M18 14v8"/></svg><span>보유·파기</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERSHIP -->
+    <section class="main6" id="partnership">
+      <div class="tit mo" data-trigger="0.8">
+        <dl>
+          <dt><span>PARTNERSHIP</span></dt>
+          <dd>
+            <p><span>제휴와 협력 문의는</span></p>
+            <p><span>더브릿지로</span></p>
+            <p><span>이어집니다.</span></p>
+          </dd>
+        </dl>
+      </div>
+      <div class="map mo" data-trigger="0.8">
+        <svg viewBox="0 0 760 440" aria-label="현장에서 더브릿지를 거쳐 협력사로 이어지는 연결 도식" role="img">
+          <polygon class="zone" points="0,262 168,196 300,440 0,440"/>
+          <g class="roads">
+            <path d="M30 60 L726 392"/>
+            <path d="M40 330 L730 96"/>
+            <path d="M262 0 L452 440"/>
+            <path d="M505 0 L640 440"/>
+            <path class="dash" d="M110 440 L668 14"/>
+          </g>
+          <g class="center">
+            <rect x="302" y="196" width="156" height="58" rx="2"/>
+            <use href="#sym-bridge" x="362" y="203" width="36" height="20"/>
+            <text x="380" y="243" text-anchor="middle" class="c_name">THE BRIDGE</text>
+          </g>
+          <g class="stn">
+            <rect x="66" y="315" width="13" height="13"/><text x="60" y="352">입주박람회</text>
+            <rect x="72" y="74" width="13" height="13"/><text x="94" y="72">오프라인 행사</text>
+            <rect x="296" y="96" width="13" height="13"/><text x="318" y="100">동의서 검수</text>
+            <rect x="560" y="85" width="13" height="13"/><text x="548" y="86" text-anchor="end">2차 확인</text>
+            <rect x="655" y="113" width="13" height="13"/><text x="640" y="150">협력사</text>
+            <rect x="640" y="349" width="13" height="13"/><text x="664" y="350">협력사</text>
+            <rect x="600" y="352" width="13" height="13" class="hide"/>
+          </g>
+          <g class="lbl">
+            <text x="150" y="246" transform="rotate(-21 150 246)">현장 수집</text>
+            <text x="520" y="304" transform="rotate(25.500 520 304)">데이터 배정</text>
+            <text x="76" y="388" class="z">FIELD</text>
+            <text x="76" y="402" class="z">입주박람회 · 행사 현장</text>
+          </g>
+        </svg>
+      </div>
+      <div class="txt mo" data-trigger="0.8">
+        <dl>
+          <dt class="__p"><p><span>제휴와 협력 문의는 더브릿지로 이어집니다.</span></p></dt>
+          <dd>
+            <p><span><strong>PARTNERSHIP</strong>입주박람회·오프라인 행사 제휴, 데이터 운영 협력</span></p>
+            <p><span><strong>LOCATION</strong>부산광역시 해운대구</span></p>
+            <p><span><strong>HELLO@THEBRIDGE.EXAMPLE</strong><em class="__p">|</em><i class="__p">문의</i><strong class="t">000-0000-0000</strong></span></p>
+          </dd>
+        </dl>
+        <div class="cta">
+          <a href="mailto:hello@thebridge.example">제휴 문의하기</a>
+          <button type="button">파트너 로그인</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="area">
+      <div class="box lef">
+        <div class="ori">
+          <p><em>*</em>본 페이지는 홈페이지 제작 검토를 위한 메인 시안입니다. 문구와 구성은 협의에 따라 달라질 수 있습니다.</p>
+          <p><em>*</em>시안용 예시 수치입니다. 000으로 표기한 숫자는 실제 실적이 아니며 확정된 자료로 교체됩니다.</p>
+          <p><em>*</em>본 페이지에 사용된 이미지와 영상은 이해를 돕기 위해 제작한 시안용 이미지로 실제 현장과 다를 수 있습니다.</p>
+          <p><em>*</em>파트너 로그인은 홈페이지와 별도로 운영되는 업무 시스템의 입구이며, 시안에서는 동작하지 않습니다.</p>
+        </div>
+        <div class="info">
+          <dl><dt>CONTACT</dt><dd>000-0000-0000</dd></dl>
+          <dl><dt>E-MAIL</dt><dd>hello@thebridge.example</dd></dl>
+        </div>
+        <div class="name">더브릿지 (THE BRIDGE) <br>부산광역시 해운대구 <br>개인정보처리방침 · 이용약관 (본 제작 시 연결)</div>
+      </div>
+      <div class="box rig">
+        <div class="f_logo">
+          <i>The Bridge of <b>Permission</b> Data</i>
+          <svg aria-hidden="true"><use href="#sym-bridge"/></svg>
+          <strong>THE BRIDGE</strong>
+          <span>PERMISSION MARKETING</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

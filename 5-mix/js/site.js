@@ -23,6 +23,14 @@
     top.addEventListener('focusin', function () { top.classList.remove('is-hide'); });
   }
 
+  /* 맨 위로 버튼 */
+  $$('.footer__up').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+    });
+  });
+
   /* 타임라인 단계로 바로 가기 (연출이 꺼져 있어도 동작) */
   $$('[data-tl-go]').forEach(function (a) {
     a.addEventListener('click', function (e) {

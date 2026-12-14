@@ -100,6 +100,15 @@
       scrollTrigger: { trigger: box, start: small() ? 'top 90%' : 'top 70%', once: true } });
   });
 
+  /* 스택 카드 사진: 카드가 올라올 때 안쪽에서 열리며 살짝 줄어듦 */
+  $$('.stack__pic').forEach(function (pic) {
+    var img = $('img', pic);
+    gsap.fromTo(pic, { '--pc': '14%' }, { '--pc': '0%', ease: 'none',
+      scrollTrigger: { trigger: pic, start: 'top 95%', end: 'top 35%', scrub: 0.5 } });
+    gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: pic, start: 'top 95%', end: 'top 20%', scrub: 0.5 } });
+  });
+
   /* ABOUT: 창 열림 → 큰 글자 축소 → 줄 단위 명멸 → 좌우가 좁아지며 퇴장 */
   (function () {
     var ov = $('.ov');

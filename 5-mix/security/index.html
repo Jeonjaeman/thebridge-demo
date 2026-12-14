@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SECURITY | THE BRIDGE</title>
+<meta name="description" content="더브릿지의 개인정보 보호와 데이터 관리 체계입니다. 권한 분리, 2단계 인증, 기록, 파기.">
+<meta name="theme-color" content="#006359">
+<link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=3">
+<link rel="stylesheet" href="../css/site.css?v=3">
+<noscript><style>[data-rise],[data-fx]{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+</head>
+<body class="is-sub is-security">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="logo-mark" viewBox="0 0 1278 482"><g fill="currentColor"><path d="M0 437V229A90 90 0 0 1 90 139H225V214H197A107 107 0 0 0 90 321V437A45 45 0 0 1 0 437Z"/><path d="M258 139H623V214H592.5A107 107 0 0 0 485.5 321V437A45 45 0 0 1 395.5 437V321A107 107 0 0 0 288.5 214H258Z"/><path d="M655 139H1020V214H989.5A107 107 0 0 0 882.5 321V437A45 45 0 0 1 792.5 437V321A107 107 0 0 0 685.5 214H655Z"/><path d="M1278 437V229A90 90 0 0 0 1188 139H1053V214H1081A107 107 0 0 1 1188 321V437A45 45 0 0 0 1278 437Z"/><circle cx="130" cy="47" r="47"/><circle cx="440.5" cy="47" r="47"/><circle cx="837.5" cy="47" r="47"/><circle cx="1148" cy="47" r="47"/></g></symbol>
+    <symbol id="person" viewBox="0 0 397 482"><g fill="currentColor"><path d="M16 139H381V214H350.5A107 107 0 0 0 243.5 321V437A45 45 0 0 1 153.5 437V321A107 107 0 0 0 46.5 214H16Z"/><circle cx="198.5" cy="47" r="47"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M13 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="top" id="top">
+  <header class="header">
+    <a class="logo" href="../" aria-label="THE BRIDGE 홈">
+      <svg class="logo__mark"><use href="#logo-mark"/></svg>
+      <span class="logo__word">THE BRIDGE</span>
+    </a>
+    <nav class="gnb" id="gnb" aria-label="주 메뉴">
+      <a href="../">HOME</a>
+      <a href="../about/">ABOUT US</a>
+      <a href="../business/">BUSINESS</a>
+      <a href="../process/">PROCESS</a>
+      <a href="../security/" class="is-current" aria-current="page">SECURITY</a>
+      <a href="../partnership/">PARTNERSHIP</a>
+    </nav>
+    <div class="header__side">
+      <button type="button" class="btn-login" data-login-soon><svg><use href="#i-lock"/></svg>파트너 로그인</button>
+      <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav aria-label="모바일 메뉴">
+    <a href="../">HOME</a>
+    <a href="../about/">ABOUT US<small>회사 소개 · 철학 · 비전</small></a>
+    <a href="../business/">BUSINESS<small>퍼미션 DB 마케팅 · 데이터 운영</small></a>
+    <a href="../process/">PROCESS<small>현장 수집부터 데이터 배정까지</small></a>
+    <a href="../security/">SECURITY<small>개인정보 보호 · 데이터 관리 체계</small></a>
+    <a href="../partnership/">PARTNERSHIP<small>제휴 · 협력 문의</small></a>
+  </nav>
+  <button type="button" class="btn-login btn-login--block" data-login-soon><svg><use href="#i-lock"/></svg>파트너 로그인</button>
+</div>
+
+<main id="main">
+<section class="sv">
+  <div class="sv__bg"><img src="../assets/sv-security.jpg" alt=""></div>
+  <div class="sv__txt">
+    <h1 class="sv__name">SECURITY · 개인정보 보호</h1>
+    <p class="sv__slogan">Every Access Leaves a Record</p>
+  </div>
+  <span class="sv__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+</section>
+
+<section class="stack" aria-label="보호 체계 소개">
+  <article class="stack__card">
+    <div>
+      <p class="stack__key">Security</p>
+      <h2 class="stack__ttl">누가 무엇을 했는지 남는 구조</h2>
+      <p class="stack__desc">로그인부터 열람, 다운로드, 파기까지. 개인정보가 지나는 모든 길목에 권한과 기록을 둡니다.</p>
+    </div>
+    <p class="stack__label">Data Protection</p>
+  </article>
+  <div class="stack__gap"></div>
+</section>
+
+<section class="sub-sec sub-sec--soft" aria-label="여덟 가지 관리 기준">
+  <div class="wrap">
+    <div class="duohead">
+      <div><p class="kicker">Our Rules</p><h2 class="h2">여덟 가지 기준으로<br>관리합니다</h2></div>
+      <div class="lead2">
+        <p>개인정보는 한 번 새어 나가면 되돌릴 수 없습니다. 그래서 더브릿지는 사람의 주의에만 기대지 않고, 시스템이 막고 기록하도록 만듭니다.</p>
+        <p>아래 기준은 파트너 업무 시스템에 그대로 적용됩니다.</p>
+      </div>
+    </div>
+    <ul class="rules" data-fx="cards">
+      <li><svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="7"/><path d="M10 40c1.5-8 7-12 14-12s12.5 4 14 12"/></svg><h3>거래처별 계정</h3><p>협력사마다 별도 계정을 발급합니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><rect x="7" y="9" width="14" height="14" rx="3"/><rect x="27" y="9" width="14" height="14" rx="3"/><rect x="17" y="27" width="14" height="14" rx="3"/></svg><h3>권한 분리</h3><p>관리자와 담당자의 역할을 나눕니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M20 24l3 3 6-6M21 37h6"/></svg><h3>2단계 인증</h3><p>비밀번호와 휴대폰 인증을 모두 거칩니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24z"/><circle cx="24" cy="24" r="5"/></svg><h3>배정분만 열람</h3><p>다른 협력사의 데이터는 보이지 않습니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9M24 21v13M18 28l6 6 6-6"/></svg><h3>파일 경로 통제</h3><p>엑셀은 시스템 안에서만 올리고 내려받습니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><path d="M9 11h30M9 21h30M9 31h18"/><circle cx="35" cy="34" r="6"/><path d="M35 31v3l2 2"/></svg><h3>접속 · 다운로드 기록</h3><p>누가 언제 무엇을 했는지 남깁니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8M17 29l5 5 9-9"/></svg><h3>보유기간 관리</h3><p>행사별 보유기간을 정해 두고 지킵니다.</p></li>
+      <li><svg viewBox="0 0 48 48"><path d="M9 13h30M19 13V8h10v5M13 13l2 28h18l2-28M20 21v13M28 21v13"/></svg><h3>파기와 기록</h3><p>기간이 지나면 파기하고 그 사실을 기록합니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sub-sec sub-sec--navy" aria-label="세 겹의 관리 체계">
+  <div class="wrap">
+    <div class="duohead">
+      <div><p class="kicker kicker--light">Three Layers</p><h2 class="h2 h2--light">막고, 남기고,<br>지웁니다</h2></div>
+      <div class="lead2 lead2--light"><p>접근을 막는 것에서 끝내지 않습니다. 허용된 접근도 기록으로 남기고, 기간이 끝난 데이터는 지웁니다.</p></div>
+    </div>
+    <ul class="tri" data-fx="cards" data-start="80%">
+      <li><h3><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>접근 통제</h3><ul><li>거래처별 전용 계정</li><li>관리자 · 담당자 권한 분리</li><li>비밀번호와 휴대폰 2단계 인증</li></ul></li>
+      <li><h3><svg viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h8"/><circle cx="17.5" cy="17" r="3.5"/></svg>기록과 점검</h3><ul><li>로그인 · 접속 기록</li><li>열람 · 다운로드 이력</li><li>기록을 바탕으로 한 점검</li></ul></li>
+      <li><h3><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.500h5V7M6.5 7l1 13h9l1-13"/></svg>보관과 파기</h3><ul><li>행사별 보유기간 설정</li><li>기간이 지난 데이터 표시</li><li>파기 후 파기 기록 보관</li></ul></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sub-sec sub-sec--soft" aria-label="내 정보에 대한 요청">
+  <div class="wrap">
+    <div class="duohead">
+      <div><p class="kicker">Your Rights</p><h2 class="h2">내 정보에 대한 요청은<br>언제든 하실 수 있습니다</h2></div>
+      <div class="lead2"><p>동의서를 작성하신 뒤에도 마음이 바뀔 수 있습니다. 연락을 주시면 본인 확인을 거쳐 처리해 드립니다.</p></div>
+    </div>
+    <div class="counsel">
+      <div class="counsel__l" data-fx="cards">
+        <article class="ccard"><h3>요청하실 수 있는 것</h3><ul class="chips"><li>열람</li><li>정정</li><li>삭제</li><li>처리 정지</li><li>동의 철회</li></ul></article>
+        <article class="ccard"><h3>연락 중단 요청</h3><p>동의하신 뒤에도 안내 연락을 그만 받고 싶다면 말씀해 주세요. 이후 연락 대상에서 제외합니다.</p></article>
+        <article class="ccard"><h3>요청하실 곳</h3><dl class="ctable"><div><dt>전화</dt><dd><a href="tel:0517474175">051-747-4175</a></dd></div><div><dt>메일</dt><dd><a href="mailto:chjuhee@thebridge.com">chjuhee@thebridge.com</a></dd></div><div><dt>주소</dt><dd>부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 505, 506호</dd></div></dl></article>
+      </div>
+      <article class="ccard" data-fx="cards"><div>
+        <h3>요청 처리 절차</h3>
+        <ol class="stepl">
+          <li data-n="1"><h4>요청 접수</h4><p>전화나 메일로 요청 내용을 알려 주세요.</p></li>
+          <li data-n="2"><h4>본인 확인</h4><p>다른 사람의 정보가 처리되지 않도록 본인 여부를 확인합니다.</p></li>
+          <li data-n="3"><h4>조치</h4><p>요청하신 내용대로 열람, 정정, 삭제 또는 연락 제외 처리를 합니다.</p></li>
+          <li data-n="4"><h4>결과 안내</h4><p>처리한 내용을 요청하신 분께 알려 드립니다.</p></li>
+        </ol>
+      </div></article>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap cta__in">
+    <span class="eyebrow" data-rise>Partnership</span>
+    <h2 data-rise style="--d:.08s">동의한 고객과 필요한 곳 사이에<br>다리를 놓습니다</h2>
+    <p data-rise style="--d:.16s">박람회 주관사와 협력사 모두 환영합니다.</p>
+    <div class="cta__btns" data-rise style="--d:.24s">
+      <a class="pill pill--white" href="../partnership/"><svg><use href="#i-arrow-circle"/></svg>제휴 · 협력 문의</a>
+      <a class="pill pill--ghost" href="tel:0517474175">051-747-4175</a>
+    </div>
+  </div>
+  <div class="chain" id="chain" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__mail"><a href="mailto:chjuhee@thebridge.com">chjuhee@thebridge.com</a></p>
+      <a class="footer__up" href="#top" aria-label="맨 위로"><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="footer__mid">
+      <div class="footer__brand">
+        <a class="logo" href="../" aria-label="THE BRIDGE 홈"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">THE BRIDGE</span></a>
+        <p>상호: 더브릿지</p>
+        <p>전화: <a href="tel:0517474175">051-747-4175</a></p>
+        <p>메일: chjuhee@thebridge.com</p>
+        <p>주소: 부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 505, 506호</p>
+      </div>
+      <nav class="footer__col" aria-label="회사">
+        <b>Company</b>
+        <a href="../about/">ABOUT US</a><a href="../business/">BUSINESS</a><a href="../process/">PROCESS</a>
+      </nav>
+      <nav class="footer__col" aria-label="신뢰">
+        <b>Trust</b>
+        <a href="../security/">SECURITY</a><a href="../partnership/">PARTNERSHIP</a>
+      </nav>
+    </div>
+    <div class="footer__btm">
+      <p><span>이용약관</span><b>개인정보처리방침</b></p>
+      <p class="footer__sample">시안 화면입니다. 사진과 영상, 업무 시스템 화면은 구성을 보여 드리기 위한 예시입니다.</p>
+      <p>Copyright 2026 THE BRIDGE. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/motion.js"></script>
+<script src="../js/main.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="../js/mix.js?v=3"></script>
+<script src="../js/site.js?v=3"></script>
+</body>
+</html>

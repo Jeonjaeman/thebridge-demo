@@ -32,16 +32,17 @@
 <body>
 <div class="wrap">
   <div class="eyebrow">THE BRIDGE · MAIN PAGE DRAFTS</div>
-  <h1>더브릿지 메인 화면 시안</h1>
+  <h1>더브릿지 홈페이지 시안</h1>
   <p class="lead">같은 내용(회사 소개, 사업, 운영 절차, 개인정보 보호, 제휴 문의, 파트너 로그인)을 분위기별로 구성했습니다. 맨 위가 로고를 적용한 혼합 시안입니다. PC와 휴대폰 모두에서 열어 보실 수 있습니다.</p>
   <div class="grid">
     <a class="card card--new" href="5-mix/index.html?motion=1">
       <div class="thumb" style="background-image:url(thumbs/5.jpg)"></div>
       <div class="body">
-        <div class="num">NEW · 01 + 02 MIX</div>
-        <h2>1·2번 혼합, 로고 적용 시안</h2>
-        <p>보내 주신 로고와 로고 색을 기준으로 새로 맞췄습니다. 1번의 신뢰형 내용과 업무 시스템 미리보기에, 2번의 현장 사진과 크게 펼쳐지는 장면, 3D 데이터 구를 더했습니다.</p>
-        <div class="tags"><span>로고 컬러</span><span>로고 연출</span><span>신뢰형 + 모션</span></div>
+        <div class="num">NEW · 01 + 02 MIX · 전체 페이지</div>
+        <h2>1·2번 혼합 시안, 메인과 서브 페이지 5개</h2>
+        <p>1번의 신뢰형 구성과 2번의 스크롤 연출을 합쳤습니다. 메인에 더해 ABOUT US, BUSINESS, PROCESS, SECURITY, PARTNERSHIP 페이지를 각각 만들었고, 보내 주신 전화, 메일, 주소를 넣었습니다.</p>
+        <div class="tags"><span>로고 컬러</span><span>서브 페이지 5개</span><span>신뢰형 + 모션</span></div>
+        <div class="tags"><span data-go="5-mix/about/?motion=1">ABOUT US</span><span data-go="5-mix/business/?motion=1">BUSINESS</span><span data-go="5-mix/process/?motion=1">PROCESS</span><span data-go="5-mix/security/?motion=1">SECURITY</span><span data-go="5-mix/partnership/?motion=1">PARTNERSHIP</span></div>
       </div>
     </a>
     <a class="card" href="1-myassist/index.html">
@@ -83,5 +84,7 @@
   </div>
   <p class="note">시안 속 수치와 연락처, 화면 예시는 구성을 보여 드리기 위한 예시입니다. 사진과 영상은 시안용으로 만든 이미지이며, 검색엔진에 노출되지 않도록 설정했습니다.</p>
 </div>
+<script>document.addEventListener('click',function(e){var t=e.target.closest('[data-go]');if(!t)return;e.preventDefault();location.href=t.dataset.go;});</script>
+<style>[data-go]{cursor:pointer;text-decoration:underline;text-underline-offset:3px}</style>
 </body>
 </html>

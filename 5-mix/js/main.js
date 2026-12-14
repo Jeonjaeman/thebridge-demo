@@ -43,36 +43,9 @@
     })(start);
   }
 
-  /* ---------- 3. 상단 안내 띠 (3개 문장 세로 넘김) ---------- */
-  (function () {
-    var items = $$('.strip__item');
-    var now = $('#stripNow');
-    if (items.length < 2 || reduce) return;
-    var i = 0;
-    setInterval(function () {
-      var cur = items[i];
-      i = (i + 1) % items.length;
-      var next = items[i];
-      cur.classList.remove('is-on');
-      cur.classList.add('is-out');
-      next.classList.remove('is-out');
-      next.classList.add('is-on');
-      now.textContent = String(i + 1);
-      setTimeout(function () { cur.classList.remove('is-out'); }, 700);
-    }, 4200);
-  })();
-
   /* ---------- 4. 헤더: 띠 접기 + 현재 메뉴 표시 ---------- */
   var top = $('#top');
-  var links = $$('#gnb a');
-  var targets = links.map(function (a) { return $(a.getAttribute('href')); });
-  function onScrollHeader(y) {
-    top.classList.toggle('is-solid', y > 40);
-    var probe = y + window.innerHeight * 0.38;
-    var idx = 0;
-    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + y <= probe) idx = i; });
-    links.forEach(function (a, i) { a.classList.toggle('is-current', i === idx); });
-  }
+  function onScrollHeader(y) { top.classList.toggle('is-solid', y > 40); }
 
   /* ---------- 5. 모바일 메뉴 ---------- */
   var burger = $('#burger');
@@ -124,11 +97,6 @@
     var note = $('.sys__note');
     if (!tabs.length) return;
     var T = function (c, t) { return '<span class="tag tag--' + c + '">' + t + '</span>'; };
-    var wave = function () {
-      var h = [6, 12, 16, 9, 14, 7, 11, 15, 8, 5], s = '<span class="wave">';
-      h.forEach(function (v) { s += '<i style="--h:' + v + 'px"></i>'; });
-      return s + '</span>';
-    };
     var table = function (heads, rows) {
       var s = '<table><thead><tr>';
       heads.forEach(function (h) { s += '<th' + (h[1] ? ' class="m-hide"' : '') + '>' + h[0] + '</th>'; });
@@ -169,20 +137,6 @@
              ['최**', '010-****-0000', '입주박람회', T('g', '완료'), 'A 거래처']]);
         }
       },
-      record: {
-        title: '2차 확인 녹취 파일 관리',
-        desc: '전화 확인 통화를 녹취로 남기고, 해당 데이터와 연결해 보관합니다.',
-        points: ['데이터별 녹취 연결', '권한자만 재생', '보유기간에 맞춰 함께 파기'],
-        html: function () {
-          return '<div class="pn__top"><b>녹취 파일</b><span class="pn__btn pn__btn--line">기간 검색</span></div>' + table(
-            [['대상'], ['녹취'], ['길이', 1], ['확인 결과'], ['보관 기한', 1]],
-            [['김**', wave(), '00:00', T('g', '동의 확인'), '0000.00.00'],
-             ['이**', wave(), '00:00', T('g', '동의 확인'), '0000.00.00'],
-             ['박**', wave(), '00:00', T('y', '재통화 예정'), '0000.00.00'],
-             ['최**', wave(), '00:00', T('g', '동의 확인'), '0000.00.00'],
-             ['정**', wave(), '00:00', T('x', '철회'), '0000.00.00']]);
-        }
-      },
       log: {
         title: '다운로드 이력 기록',
         desc: '누가, 언제, 어떤 파일을 내려받았는지 빠짐없이 남깁니다.',
@@ -192,21 +146,21 @@
             [['일시'], ['계정'], ['파일', 1], ['건수'], ['구분']],
             [['00.00 00:00', 'partner_a01', '배정_0000.xlsx', '00건', T('b', '엑셀')],
              ['00.00 00:00', 'partner_b01', '배정_0000.xlsx', '00건', T('b', '엑셀')],
-             ['00.00 00:00', 'partner_a02', '녹취_0000.mp3', '0건', T('g', '녹취')],
+             ['00.00 00:00', 'partner_a02', '배정_0000.xlsx', '00건', T('g', '업로드')],
              ['00.00 00:00', 'partner_c01', '배정_0000.xlsx', '00건', T('b', '엑셀')],
-             ['00.00 00:00', 'partner_a01', '녹취_0000.mp3', '0건', T('g', '녹취')]]);
+             ['00.00 00:00', 'partner_a01', '배정_0000.xlsx', '00건', T('g', '업로드')]]);
         }
       },
       retain: {
         title: '보유기간과 파기 관리',
         desc: '동의받은 보유기간을 데이터마다 기록하고, 기간이 지나면 파기합니다.',
-        points: ['데이터별 보유기간', '만료 예정 알림', '파기 기록 보관'],
+        points: ['행사별 보유기간', '기간 지난 DB 표시', '파기 기록 보관'],
         html: function () {
           var m = function (w) { return '<span class="meter"><i style="--w:' + w + '%"></i></span>'; };
           return '<div class="pn__top"><b>보유기간 · 파기</b><span class="pn__btn">파기 실행</span></div>' + table(
             [['묶음'], ['보유기간'], ['경과'], ['상태'], ['파기 예정일', 1]],
             [['0000년 0차 행사', '00개월', m(100), T('x', '파기 완료'), '0000.00.00'],
-             ['0000년 0차 행사', '00개월', m(92), T('y', '만료 임박'), '0000.00.00'],
+             ['0000년 0차 행사', '00개월', m(92), T('y', '기간 지남'), '0000.00.00'],
              ['0000년 0차 행사', '00개월', m(58), T('g', '보유 중'), '0000.00.00'],
              ['0000년 0차 행사', '00개월', m(31), T('g', '보유 중'), '0000.00.00'],
              ['0000년 0차 행사', '00개월', m(12), T('g', '보유 중'), '0000.00.00']]);
@@ -236,100 +190,6 @@
     show('account', true);
   })();
 
-  /* ---------- 8. 띠 슬라이더 (진행 막대 · 이전 · 다음 · 멈춤) ---------- */
-  (function () {
-    var band = $('#band');
-    if (!band) return;
-    var slides = $$('.band__slide', band);
-    var copy = $('#bandCopy');
-    var bar = $('#bandBar');
-    var pauseBtn = $('#bandPause');
-    var texts = [
-      ['현장에서 직접 받습니다', '입주박람회 · 오프라인 행사 운영'],
-      ['한 장씩 확인합니다', '동의서 검수'],
-      ['전화로 다시 여쭙니다', '2차 확인과 녹취 보관']
-    ];
-    var i = 0, DUR = 5600, elapsed = 0, last = 0, paused = reduce, visible = false;
-    function go(n) {
-      slides[i].classList.remove('is-on');
-      i = (n + slides.length) % slides.length;
-      slides[i].classList.add('is-on');
-      copy.innerHTML = '<h2>' + texts[i][0] + '</h2><p>' + texts[i][1] + '</p>';
-      copy.classList.remove('is-swap');
-      void copy.offsetWidth;
-      copy.classList.add('is-swap');
-      elapsed = 0;
-      bar.style.transform = 'scaleX(0)';
-    }
-    function frame(now) {
-      if (!last) last = now;
-      var dt = now - last; last = now;
-      if (!paused && visible) {
-        elapsed += dt;
-        bar.style.transform = 'scaleX(' + clamp(elapsed / DUR, 0, 1).toFixed(4) + ')';
-        if (elapsed >= DUR) go(i + 1);
-      }
-      requestAnimationFrame(frame);
-    }
-    $('#bandPrev').addEventListener('click', function () { go(i - 1); });
-    $('#bandNext').addEventListener('click', function () { go(i + 1); });
-    function setPaused(p) {
-      paused = p;
-      pauseBtn.classList.toggle('is-paused', p);
-      pauseBtn.setAttribute('aria-label', p ? '자동 넘김 시작' : '자동 넘김 멈춤');
-    }
-    pauseBtn.addEventListener('click', function () { setPaused(!paused); });
-    setPaused(paused);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; last = 0; }, { threshold: 0.2 }).observe(band);
-    } else { visible = true; }
-    requestAnimationFrame(frame);
-  })();
-
-  /* ---------- 9. PROCESS: 스크롤에 맞춰 차오르는 진행선 ---------- */
-  var rail = $('#rail');
-  var railFill = $('#railFill');
-  var railDots = rail ? $$('span', rail) : [];
-  var steps = $$('#steps .step');
-  var stepsBox = $('#steps');
-  var marks = [0.06, 0.315, 0.57, 0.825];
-  function onScrollRail() {
-    if (!stepsBox) return;
-    var r = stepsBox.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var p;
-    if (reduce) { p = 1; }
-    else if (rail && rail.offsetParent) { p = clamp((vh * 0.74 - r.top) / (vh * 0.46), 0, 1); }
-    else { p = -1; }
-    if (p >= 0) {
-      railFill.style.setProperty('--p', p.toFixed(4));
-      marks.forEach(function (m, i) {
-        var on = p >= m + 0.02;
-        railDots[i].classList.toggle('is-on', on);
-        steps[i].classList.toggle('is-live', on);
-      });
-    } else {
-      /* 좁은 화면: 카드가 화면 가운데를 지날 때 강조 */
-      steps.forEach(function (s) {
-        var b = s.getBoundingClientRect();
-        s.classList.toggle('is-live', b.top < vh * 0.62);
-      });
-    }
-  }
-
-  /* ---------- 10. PARTNERSHIP 배경 면이 스크롤에 따라 어긋나게 이동 ---------- */
-  var partner = $('#partnership');
-  var shapes = $$('.pshape');
-  function onScrollPartner() {
-    if (reduce || !partner) return;
-    var r = partner.getBoundingClientRect();
-    var vh = window.innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
-    var t = clamp((vh - r.top) / (vh + r.height), 0, 1) - 0.5;
-    var k = [70, -50, 90];
-    shapes.forEach(function (s, i) { s.style.transform = 'translate3d(' + (t * k[i]).toFixed(1) + 'px,' + (t * -k[i] * 0.4).toFixed(1) + 'px,0)'; });
-  }
-
   /* 스크롤 처리 묶음 */
   var ticking = false;
   function onScroll() {
@@ -338,8 +198,6 @@
     requestAnimationFrame(function () {
       var y = window.pageYOffset || document.documentElement.scrollTop;
       onScrollHeader(y);
-      onScrollRail();
-      onScrollPartner();
       ticking = false;
     });
   }
@@ -350,7 +208,7 @@
   /* ---------- 11. SECURITY 배경 영상: 가까워지면 불러와 재생, 없으면 선 그림만 ---------- */
   (function () {
     var v = $('#secVideo');
-    var sec = $('#security');
+    var sec = $('.security');
     if (!v || reduce || !('IntersectionObserver' in window)) { if (v && reduce) v.removeAttribute('src'); return; }
     var src = v.getAttribute('src');
     v.removeAttribute('src');
@@ -375,11 +233,11 @@
   })();
 
   /* ---------- 12. FAQ 아코디언 ---------- */
-  $$('#acc .acc__item').forEach(function (item) {
+  $$('.acc .acc__item').forEach(function (item) {
     var btn = $('button', item);
     btn.addEventListener('click', function () {
       var open = !item.classList.contains('is-open');
-      $$('#acc .acc__item').forEach(function (o) {
+      $$('.acc .acc__item').forEach(function (o) {
         o.classList.remove('is-open');
         $('button', o).setAttribute('aria-expanded', 'false');
       });
@@ -387,26 +245,35 @@
     });
   });
 
-  /* ---------- 13. 시안용 동작: 로그인 버튼 · 문의 폼 ---------- */
+  /* ---------- 8. 알림 · 파트너 로그인 ---------- */
   var toast = $('#toast');
   var toastTimer;
   function say(msg) {
     toast.textContent = msg;
     toast.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2600);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2800);
   }
-  $$('[data-demo-button]').forEach(function (b) {
-    b.addEventListener('click', function () { say('시안 화면입니다. 업무 시스템 로그인은 연결되어 있지 않습니다.'); });
+  $$('[data-login-soon]').forEach(function (b) {
+    b.addEventListener('click', function () { say('파트너 업무 시스템은 준비 중입니다.'); });
   });
+
+  /* ---------- 9. 제휴 문의: 입력 확인 (시안에서는 전송하지 않음) ---------- */
   var form = $('#partnerForm');
   if (form) {
+    var msg = $('#pformMsg');
+    var fail = function (t, el) { msg.className = 'pform__msg is-warn'; msg.textContent = t; if (el) el.focus(); };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var msg = $('#pformMsg');
-      msg.classList.add('is-warn');
-      msg.textContent = '시안 화면이라 실제로 전송되지는 않습니다.';
-      say('시안 화면이라 문의가 전송되지 않습니다.');
+      var f = form.elements;
+      var need = [['company', '회사명을 적어 주세요.'], ['name', '담당자 성함을 적어 주세요.'], ['tel', '연락처를 적어 주세요.'], ['msg', '문의 내용을 적어 주세요.']];
+      for (var i = 0; i < need.length; i++) if (!f[need[i][0]].value.trim()) return fail(need[i][1], f[need[i][0]]);
+      if (!/^[0-9+() -]{8,20}$/.test(f.tel.value.trim())) return fail('연락처를 숫자로 다시 확인해 주세요.', f.tel);
+      if (!f.agree.checked) return fail('개인정보 수집 · 이용에 동의해 주세요.', f.agree);
+      msg.className = 'pform__msg is-ok';
+      msg.textContent = '입력 내용을 확인했습니다. 시안 단계라 실제 접수는 오픈 후부터 됩니다.';
+      say('시안 단계라 문의가 전송되지는 않습니다.');
     });
   }
+  window.TB = { say: say, reduce: reduce };
 })();

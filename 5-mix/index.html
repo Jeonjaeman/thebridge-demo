@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>THE BRIDGE | 1·2번 혼합 시안 (로고 적용)</title>
-<meta name="description" content="더브릿지는 고객의 자발적인 동의에서 시작해 검수와 2차 확인을 거친 데이터만 전달하는 퍼미션 마케팅 전문기업입니다.">
+<title>THE BRIDGE | 동의에서 시작해 신뢰로 잇습니다</title>
+<meta name="description" content="더브릿지는 입주박람회와 오프라인 행사 현장에서 고객의 자발적인 동의를 받고, 검수와 2차 확인을 거친 데이터만 협력사에 전달하는 퍼미션 마케팅 전문기업입니다.">
 <meta name="theme-color" content="#006359">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=1">
-<noscript><style>[data-rise]{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="./css/style.css?v=3">
+<link rel="stylesheet" href="./css/site.css?v=3">
+<noscript><style>[data-rise],[data-fx]{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 </head>
-<body>
+<body class="is-home">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -29,24 +30,25 @@
   </defs>
 </svg>
 
+
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <div class="top" id="top">
   <header class="header">
-    <a class="logo" href="#home" aria-label="THE BRIDGE 홈">
+    <a class="logo" href="./" aria-label="THE BRIDGE 홈">
       <svg class="logo__mark"><use href="#logo-mark"/></svg>
       <span class="logo__word">THE BRIDGE</span>
     </a>
     <nav class="gnb" id="gnb" aria-label="주 메뉴">
-      <a href="#home" class="is-current">HOME</a>
-      <a href="#about">ABOUT US</a>
-      <a href="#business">BUSINESS</a>
-      <a href="#process">PROCESS</a>
-      <a href="#security">SECURITY</a>
-      <a href="#partnership">PARTNERSHIP</a>
+      <a href="./" class="is-current" aria-current="page">HOME</a>
+      <a href="./about/">ABOUT US</a>
+      <a href="./business/">BUSINESS</a>
+      <a href="./process/">PROCESS</a>
+      <a href="./security/">SECURITY</a>
+      <a href="./partnership/">PARTNERSHIP</a>
     </nav>
     <div class="header__side">
-      <button type="button" class="btn-login" data-demo-button><svg><use href="#i-lock"/></svg>파트너 로그인</button>
+      <button type="button" class="btn-login" data-login-soon><svg><use href="#i-lock"/></svg>파트너 로그인</button>
       <button type="button" class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -54,18 +56,17 @@
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <nav aria-label="모바일 메뉴">
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT US<small>회사 소개 · 철학 · 비전</small></a>
-    <a href="#business">BUSINESS<small>퍼미션 DB 마케팅 · 데이터 운영</small></a>
-    <a href="#process">PROCESS<small>현장 수집부터 데이터 배정까지</small></a>
-    <a href="#security">SECURITY<small>개인정보 보호 · 데이터 관리 체계</small></a>
-    <a href="#partnership">PARTNERSHIP<small>제휴 · 협력 문의</small></a>
+    <a href="./">HOME</a>
+    <a href="./about/">ABOUT US<small>회사 소개 · 철학 · 비전</small></a>
+    <a href="./business/">BUSINESS<small>퍼미션 DB 마케팅 · 데이터 운영</small></a>
+    <a href="./process/">PROCESS<small>현장 수집부터 데이터 배정까지</small></a>
+    <a href="./security/">SECURITY<small>개인정보 보호 · 데이터 관리 체계</small></a>
+    <a href="./partnership/">PARTNERSHIP<small>제휴 · 협력 문의</small></a>
   </nav>
-  <button type="button" class="btn-login btn-login--block" data-demo-button><svg><use href="#i-lock"/></svg>파트너 로그인</button>
+  <button type="button" class="btn-login btn-login--block" data-login-soon><svg><use href="#i-lock"/></svg>파트너 로그인</button>
 </div>
 
 <main id="main">
-
 <!-- HOME: 2번의 현장 사진 + 문장 교체, 1번의 동의 화면 -->
 <section class="hero" id="home">
   <div class="hero__photo" aria-hidden="true"></div>
@@ -80,8 +81,8 @@
       </h1>
       <p class="hero__desc" data-rise style="--d:.24s">입주박람회와 오프라인 행사 현장에서 고객의 자발적인 동의를 받고, <br class="pc">동의서 검수와 2차 확인을 거친 데이터만 협력사에 전달합니다.</p>
       <div class="hero__cta" data-rise style="--d:.36s">
-        <a class="pill pill--white" href="#partnership"><svg><use href="#i-arrow-circle"/></svg>제휴 · 협력 문의</a>
-        <a class="pill pill--ghost" href="#process">운영 절차 보기</a>
+        <a class="pill pill--white" href="./partnership/"><svg><use href="#i-arrow-circle"/></svg>제휴 · 협력 문의</a>
+        <a class="pill pill--ghost" href="./process/">운영 절차 보기</a>
       </div>
       <div class="pager" id="pager" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
     </div>
@@ -116,7 +117,7 @@
 </section>
 
 <!-- ABOUT US: 로고가 커지며 화면을 채우고 문장이 나타남 (2번 전환 방식) -->
-<section class="zoom" id="about" aria-label="회사 소개">
+<section class="zoom" aria-label="회사 소개">
   <div class="zoom__pin">
     <div class="zoom__stage">
       <svg class="zoom__logo" viewBox="0 0 1278 482" role="img" aria-label="더브릿지 로고">
@@ -131,7 +132,7 @@
     <div class="zoom__text">
       <span class="eyebrow">ABOUT US</span>
       <h2><span>동의로 시작해</span><span>신뢰로 잇습니다</span></h2>
-      <p>더브릿지는 연락처를 파는 회사가 아닙니다. <br>수집부터 검수, 관리, 활용까지 한 흐름으로 운영하는 퍼미션 마케팅 전문기업입니다.</p>
+      <p>더브릿지는 연락처 목록만 넘기고 끝내지 않습니다. <br>수집부터 검수, 관리, 활용까지 한 흐름으로 운영하는 퍼미션 마케팅 전문기업입니다.</p>
     </div>
   </div>
 </section>
@@ -142,44 +143,31 @@
       <p class="label" data-rise>WHO WE ARE</p>
       <h2 class="title" data-rise style="--d:.08s">데이터보다 동의를 먼저 봅니다</h2>
     </header>
-    <div class="bento">
+    <div class="bento bento--fact">
       <article class="b-card b-card--navy" data-rise>
-        <p class="b-card__label">누적 행사 운영</p>
-        <p class="b-card__num"><span class="roll" data-sample data-roll="000">000</span>회<sup>+</sup></p>
-        <svg class="chart" viewBox="0 0 340 210" role="img" aria-label="행사 운영 추이 예시 그래프">
-          <defs>
-            <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ecfa8" stop-opacity=".55"/><stop offset="1" stop-color="#3ecfa8" stop-opacity="0"/></linearGradient>
-          </defs>
-          <g class="chart__grid"><path d="M20 20h310M20 62h310M20 104h310M20 146h310M20 188h310"/></g>
-          <path class="chart__area" d="M20 186 62 178 104 168 146 152 188 132 230 104 272 68 320 26V188H20Z" fill="url(#gArea)"/>
-          <path class="chart__line" pathLength="1" d="M20 186 62 178 104 168 146 152 188 132 230 104 272 68 320 26"/>
-          <g class="chart__dots"><circle cx="20" cy="186" r="4"/><circle cx="62" cy="178" r="4"/><circle cx="104" cy="168" r="4"/><circle cx="146" cy="152" r="4"/><circle cx="188" cy="132" r="4"/><circle cx="230" cy="104" r="4"/><circle cx="272" cy="68" r="4"/><circle cx="320" cy="26" r="5"/></g>
-        </svg>
-        <div class="b-card__hover"><p>입주박람회와 오프라인 행사를 직접 운영하며 쌓은 현장 경험이 더브릿지의 바탕입니다.</p></div>
+        <p class="b-card__label">오프라인 박람회 운영 시작</p>
+        <p class="b-card__num">2025<small>년 1월</small></p>
+        <p class="b-card__txt">행사 현장에서 고객을 직접 만나 동의를 받습니다. 데이터가 어디에서 왔는지 설명할 수 있는 이유입니다.</p>
+        <svg class="b-card__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
       </article>
-
       <article class="b-card b-card--green" data-rise style="--d:.1s">
-        <p class="b-card__label">함께하는 협력사</p>
-        <p class="b-card__num"><span class="roll" data-sample data-roll="000">000</span>곳<sup>+</sup></p>
-        <div class="glass" aria-hidden="true">
-          <span class="glass__shadow"></span>
-          <span class="glass__body"><svg viewBox="0 0 64 64"><path d="M32 8l18 7v14c0 12-7.6 21.4-18 26-10.4-4.6-18-14-18-26V15z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M23.5 32l6 6 11.5-12" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <div class="b-card__hover"><p>검수와 2차 확인을 마친 데이터만 계약된 협력사에 배정합니다.</p></div>
+        <p class="b-card__label">협력사에 전달하기 전</p>
+        <p class="b-card__num">두 번 확인</p>
+        <p class="b-card__txt">동의서를 검수하고, 전화로 한 번 더 확인합니다.</p>
+        <div class="glass" aria-hidden="true"><span class="glass__shadow"></span><span class="glass__body"><svg viewBox="0 0 64 64"><path d="M32 8l18 7v14c0 12-7.6 21.4-18 26-10.4-4.6-18-14-18-26V15z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M23.5 32l6 6 11.5-12" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       </article>
-
       <article class="b-card b-card--sky" data-rise style="--d:.2s">
-        <p class="b-card__label">Since <span data-sample>0000</span></p>
-        <p class="b-card__num b-card__num--dark"><span class="roll" data-sample data-roll="00">00</span>년차</p>
-        <div class="b-card__hover b-card__hover--light"><p>현장 수집과 데이터 운영을 한 팀에서 이어 왔습니다.</p></div>
+        <p class="b-card__label">수집부터 배정까지</p>
+        <p class="b-card__num b-card__num--dark">4단계</p>
+        <p class="b-card__txt">한 단계라도 통과하지 못하면 배정하지 않습니다.</p>
       </article>
-
       <article class="b-card b-card--mint" data-rise style="--d:.3s">
-        <p class="b-card__label">2차 확인 완료율</p>
-        <p class="b-card__num b-card__num--dark"><span class="roll" data-sample data-roll="00">00</span>%</p>
-        <div class="b-card__hover b-card__hover--light"><p>전화로 동의 내용과 연락 의사를 한 번 더 확인합니다.</p></div>
+        <p class="b-card__label">협력사가 보는 범위</p>
+        <p class="b-card__num b-card__num--dark">배정분만</p>
+        <p class="b-card__txt">다른 협력사의 데이터는 보이지 않습니다.</p>
       </article>
     </div>
+    <p class="more" data-rise><a class="more__a" href="./about/">회사 소개 더 보기<svg><use href="#i-arrow"/></svg></a></p>
   </div>
 
   <div class="creed">
@@ -190,7 +178,7 @@
       </header>
       <div class="creed__row">
         <article class="creed-card" data-rise>
-          <img src="assets/about-booth.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <img src="./assets/about-booth.jpg" alt="" loading="lazy">
           <span class="creed-card__ring" aria-hidden="true"></span>
           <span class="creed-card__no" aria-hidden="true">01</span>
           <h3>동의 없는 데이터는<br><em>다루지 않습니다</em></h3>
@@ -198,15 +186,15 @@
           <p class="creed-card__txt">고객이 스스로 동의한 정보만 수집합니다.</p>
         </article>
         <article class="creed-card creed-card--main" data-rise style="--d:.12s">
-          <img src="assets/about-docs.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <img src="./assets/about-docs.jpg" alt="" loading="lazy">
           <span class="creed-card__ring" aria-hidden="true"></span>
           <span class="creed-card__no" aria-hidden="true">02</span>
           <h3>수집부터 파기까지<br><em>끝까지 책임집니다</em></h3>
           <p class="creed-card__tag"><span>PRINCIPLE</span></p>
-          <p class="creed-card__txt">검수, 2차 확인, 보유기간 관리, 파기까지 기록으로 남깁니다.</p>
+          <p class="creed-card__txt">검수, 2차 확인, 전달, 파기까지 기록으로 남깁니다.</p>
         </article>
         <article class="creed-card" data-rise style="--d:.24s">
-          <img src="assets/about-call.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <img src="./assets/about-call.jpg" alt="" loading="lazy">
           <span class="creed-card__ring" aria-hidden="true"></span>
           <span class="creed-card__no" aria-hidden="true">03</span>
           <h3>고객과 기업을<br><em>신뢰로 잇습니다</em></h3>
@@ -220,7 +208,7 @@
 
 
 <!-- BUSINESS -->
-<section class="sec business" id="business">
+<section class="sec business">
   <div class="wrap">
     <header class="head">
       <p class="label" data-rise>BUSINESS</p>
@@ -228,22 +216,23 @@
     </header>
     <div class="photo-row" id="photoRow">
       <article class="p-card" data-zoom>
-        <img src="assets/biz-apartment.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="./assets/biz-apartment.jpg" alt="" loading="lazy">
         <div class="p-card__txt"><h3>입주박람회<br>현장 수집</h3><p>아파트 입주박람회 현장에서 상담을 원하는 고객의 동의를 직접 받습니다.</p></div>
       </article>
       <article class="p-card" data-zoom>
-        <img src="assets/biz-event.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="./assets/biz-event.jpg" alt="" loading="lazy">
         <div class="p-card__txt"><h3>오프라인 행사<br>기획 · 운영</h3><p>부스 구성부터 현장 인력 운영까지, 행사 전 과정을 맡습니다.</p></div>
       </article>
       <article class="p-card" data-zoom>
-        <img src="assets/biz-data.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="./assets/biz-data.jpg" alt="" loading="lazy">
         <div class="p-card__txt"><h3>동의 데이터<br>운영 · 관리</h3><p>동의서 검수와 2차 확인, 보유기간 관리까지 한 체계로 운영합니다.</p></div>
       </article>
       <article class="p-card" data-zoom>
-        <img src="assets/biz-handover.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="./assets/biz-handover.jpg" alt="" loading="lazy">
         <div class="p-card__txt"><h3>협력사<br>배정 · 전달</h3><p>확인을 마친 데이터를 계약 범위에 맞춰 협력사별로 배정합니다.</p></div>
       </article>
     </div>
+    <p class="more" data-rise><a class="more__a" href="./business/">사업 영역 더 보기<svg><use href="#i-arrow"/></svg></a></p>
   </div>
 
   <div class="wrap system">
@@ -255,7 +244,6 @@
     <div class="tabs" role="tablist" aria-label="업무 시스템 기능" id="sysTabs" data-rise style="--d:.2s">
       <button role="tab" aria-selected="true" class="is-on" data-tab="account">계정 · 권한</button>
       <button role="tab" aria-selected="false" data-tab="excel">엑셀 업 · 다운로드</button>
-      <button role="tab" aria-selected="false" data-tab="record">녹취 파일</button>
       <button role="tab" aria-selected="false" data-tab="log">다운로드 이력</button>
       <button role="tab" aria-selected="false" data-tab="retain">보유기간 · 파기</button>
     </div>
@@ -266,15 +254,15 @@
         <ul id="sysPoints"></ul>
       </div>
       <div class="win" aria-hidden="true">
-        <div class="win__bar"><i></i><i></i><i></i><span>partner.thebridge.example</span></div>
+        <div class="win__bar"><i></i><i></i><i></i><span>파트너 업무 시스템</span></div>
         <div class="win__body">
           <aside class="win__side">
             <span class="win__logo"><svg><use href="#logo-mark"/></svg></span>
-            <b data-side="account" class="is-on">계정</b><b data-side="excel">DB</b><b data-side="record">녹취</b><b data-side="log">이력</b><b data-side="retain">파기</b>
+            <b data-side="account" class="is-on">계정</b><b data-side="excel">DB</b><b data-side="log">이력</b><b data-side="retain">파기</b>
           </aside>
           <div class="win__main" id="sysPanel"></div>
         </div>
-        <span class="win__sample" data-sample>예시 화면</span>
+        <span class="win__sample">예시 화면</span>
       </div>
     </div>
   </div>
@@ -282,7 +270,7 @@
 
 
 <!-- ============ PROCESS ============ -->
-<section class="process" id="process" aria-label="운영 프로세스">
+<section class="process" aria-label="운영 프로세스">
   <div class="process__inner">
     <div class="process__bg">
       <div class="globe" id="globe">
@@ -316,14 +304,14 @@
           </li>
           <li>
             <span class="process__num">03</span>
-            <div><b>2차 확인</b><p>전화로 본인 여부와 동의 의사를 다시 확인하고 통화 내용을 녹취로 남깁니다</p></div>
+            <div><b>2차 확인</b><p>전화로 본인 여부와 동의 의사를 다시 확인합니다</p></div>
           </li>
           <li>
             <span class="process__num">04</span>
             <div><b>데이터 배정</b><p>확인이 끝난 데이터만 동의받은 범위에 맞는 협력사에 배정합니다</p></div>
           </li>
         </ol>
-        <a href="#partnership" class="btn-outline"><span>제휴 문의하기</span></a>
+        <a href="./process/" class="btn-outline"><span>단계별로 자세히 보기</span></a>
       </div>
     </div>
   </div>
@@ -331,9 +319,9 @@
 
 
 <!-- SECURITY -->
-<section class="security" id="security">
+<section class="security">
   <div class="security__bg" aria-hidden="true">
-    <video src="assets/bg.mp4" muted loop playsinline preload="none" id="secVideo"></video>
+    <video src="./assets/bg.mp4" muted loop playsinline preload="none" id="secVideo"></video>
     <svg class="security__lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
       <path d="M-50 640C300 420 520 420 800 600s520 200 900-60"/>
       <path d="M-50 720C320 500 560 520 820 660s500 160 860-40"/>
@@ -346,12 +334,12 @@
     <header class="head head--dark">
       <p class="label label--green" data-rise>SECURITY</p>
       <h2 class="title" data-rise style="--d:.08s">개인정보는 절차로 지킵니다</h2>
-      <p class="lead lead--left" data-rise style="--d:.16s">동의서 원본부터 녹취 파일, 엑셀 데이터까지. 보관하는 동안에도, 전달한 뒤에도 관리합니다.</p>
+      <p class="lead lead--left" data-rise style="--d:.16s">로그인부터 열람, 다운로드, 파기까지. 누가 무엇을 했는지 남는 구조로 관리합니다.</p>
     </header>
 
     <div class="duo">
       <article class="duo__card duo__card--photo" data-rise data-zoom>
-        <img src="assets/sec-archive.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <img src="./assets/sec-archive.jpg" alt="" loading="lazy">
         <div class="duo__txt">
           <h3>데이터 관리 체계</h3>
           <p>동의서 원본과 데이터는 접근 권한이 있는 담당자만 다루고, <br class="pc">열람과 반출은 모두 기록합니다.</p>
@@ -363,7 +351,7 @@
         <ul class="life" id="life">
           <li><span>수집</span><i style="--w:100%"></i><em>동의일 기록</em></li>
           <li><span>보유</span><i style="--w:72%"></i><em>기간 내 보관</em></li>
-          <li><span>파기 예정</span><i style="--w:38%"></i><em>만료 알림</em></li>
+          <li><span>파기 예정</span><i style="--w:38%"></i><em>기간 지남 표시</em></li>
           <li class="is-done"><span>파기 완료</span><i style="--w:100%"></i><em>파기 기록</em></li>
         </ul>
       </article>
@@ -373,10 +361,11 @@
       <li data-rise><b>01</b><h3>거래처별 계정</h3><p>협력사마다 별도 계정을 발급해 다른 거래처의 데이터는 볼 수 없습니다.</p></li>
       <li data-rise style="--d:.08s"><b>02</b><h3>권한 분리</h3><p>관리자와 담당자의 역할을 나누어 필요한 범위만 열람하게 합니다.</p></li>
       <li data-rise style="--d:.16s"><b>03</b><h3>엑셀 업 · 다운로드 통제</h3><p>데이터 파일은 시스템 안에서만 올리고 내려받도록 경로를 하나로 둡니다.</p></li>
-      <li data-rise><b>04</b><h3>녹취 파일 관리</h3><p>2차 확인 통화 녹취를 데이터와 함께 보관해 동의 사실을 확인할 수 있습니다.</p></li>
+      <li data-rise><b>04</b><h3>2단계 인증</h3><p>비밀번호와 휴대폰 인증을 모두 거쳐야 업무 시스템에 들어올 수 있습니다.</p></li>
       <li data-rise style="--d:.08s"><b>05</b><h3>다운로드 이력</h3><p>누가, 언제, 어떤 파일을 내려받았는지 이력으로 남깁니다.</p></li>
       <li data-rise style="--d:.16s"><b>06</b><h3>보유기간 · 파기</h3><p>동의받은 보유기간이 지나면 파기하고, 파기한 사실을 기록합니다.</p></li>
     </ul>
+    <p class="more more--light" data-rise><a class="more__a" href="./security/">보호 체계 더 보기<svg><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -416,16 +405,15 @@
 </section>
 
 
-<!-- PARTNERSHIP: 2번의 색면과 다리 그림(로고의 사람들이 이어짐) + 1번의 문의 폼 -->
-<section class="join" id="partnership">
+<section class="join">
   <div class="wrap join__in">
     <div class="join__copy">
       <span class="eyebrow" data-rise>Partnership</span>
       <h2 data-rise style="--d:.08s">동의한 고객과<br>필요한 곳 사이에<br>다리를 놓습니다</h2>
-      <p data-rise style="--d:.16s">행사 제휴, 데이터 협력, 업무 시스템 도입을 검토 중이라면 편하게 문의해 주세요.</p>
+      <p data-rise style="--d:.16s">박람회 주관사와 협력사 모두 환영합니다. 행사 제휴와 데이터 협력을 편하게 문의해 주세요.</p>
       <dl data-rise style="--d:.24s">
-        <div><dt>전화</dt><dd>000-0000-0000</dd></div>
-        <div><dt>메일</dt><dd>hello@thebridge.example</dd></div>
+        <div><dt>전화</dt><dd><a href="tel:0517474175">051-747-4175</a></dd></div>
+        <div><dt>메일</dt><dd>chjuhee@thebridge.com</dd></div>
       </dl>
     </div>
     <form class="pform" id="partnerForm" novalidate data-rise style="--d:.2s">
@@ -434,44 +422,43 @@
         <label>회사명<input type="text" name="company" placeholder="회사명" autocomplete="off"></label>
         <label>담당자<input type="text" name="name" placeholder="성함" autocomplete="off"></label>
       </div>
-      <label>연락처<input type="text" name="tel" placeholder="000-0000-0000" autocomplete="off"></label>
+      <label>연락처<input type="text" name="tel" placeholder="연락받으실 번호" inputmode="tel" autocomplete="off"></label>
       <label>문의 내용<textarea name="msg" rows="4" placeholder="업종과 필요한 내용을 간단히 적어 주세요"></textarea></label>
       <label class="pform__agree"><input type="checkbox" name="agree"><span><i><svg><use href="#i-check"/></svg></i>개인정보 수집 · 이용에 동의합니다</span></label>
       <button type="submit" class="pill pill--green">문의 보내기<svg><use href="#i-arrow"/></svg></button>
-      <p class="pform__msg" id="pformMsg" role="status" aria-live="polite">시안 화면이라 실제로 전송되지는 않습니다.</p>
+      <p class="pform__msg" id="pformMsg" role="status" aria-live="polite">남겨 주신 정보는 문의 답변에만 사용합니다.</p>
     </form>
   </div>
   <div class="chain" id="chain" aria-hidden="true"></div>
 </section>
-
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <p class="footer__mail">hello@thebridge.example</p>
-      <a class="footer__up" href="#home" aria-label="맨 위로"><svg><use href="#i-arrow"/></svg></a>
+      <p class="footer__mail"><a href="mailto:chjuhee@thebridge.com">chjuhee@thebridge.com</a></p>
+      <a class="footer__up" href="#top" aria-label="맨 위로"><svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="footer__mid">
       <div class="footer__brand">
-        <a class="logo" href="#home" aria-label="THE BRIDGE 홈"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">THE BRIDGE</span></a>
+        <a class="logo" href="./" aria-label="THE BRIDGE 홈"><svg class="logo__mark"><use href="#logo-mark"/></svg><span class="logo__word">THE BRIDGE</span></a>
         <p>상호: 더브릿지</p>
-        <p>전화: 000-0000-0000</p>
-        <p>메일: hello@thebridge.example</p>
-        <p>주소: 부산광역시 해운대구 (상세 주소는 추후 기재)</p>
+        <p>전화: <a href="tel:0517474175">051-747-4175</a></p>
+        <p>메일: chjuhee@thebridge.com</p>
+        <p>주소: 부산광역시 해운대구 센텀중앙로 97 센텀스카이비즈 505, 506호</p>
       </div>
       <nav class="footer__col" aria-label="회사">
         <b>Company</b>
-        <a href="#about">ABOUT US</a><a href="#business">BUSINESS</a><a href="#process">PROCESS</a>
+        <a href="./about/">ABOUT US</a><a href="./business/">BUSINESS</a><a href="./process/">PROCESS</a>
       </nav>
       <nav class="footer__col" aria-label="신뢰">
         <b>Trust</b>
-        <a href="#security">SECURITY</a><a href="#faq">FAQ</a><a href="#partnership">PARTNERSHIP</a>
+        <a href="./security/">SECURITY</a><a href="./partnership/">PARTNERSHIP</a>
       </nav>
     </div>
     <div class="footer__btm">
       <p><span>이용약관</span><b>개인정보처리방침</b></p>
-      <p class="footer__sample">시안용 예시 수치입니다. 화면의 숫자와 표, 연락처는 실제 정보가 아닙니다.</p>
+      <p class="footer__sample">시안 화면입니다. 사진과 영상, 업무 시스템 화면은 구성을 보여 드리기 위한 예시입니다.</p>
       <p>Copyright 2026 THE BRIDGE. All rights reserved.</p>
     </div>
   </div>
@@ -479,12 +466,12 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-
-<script src="js/motion.js"></script>
-<script src="js/main.js?v=1"></script>
+<script src="./js/motion.js"></script>
+<script src="./js/main.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="js/mix.js?v=1"></script>
+<script src="./js/mix.js?v=3"></script>
+<script src="./js/site.js?v=3"></script>
 </body>
 </html>

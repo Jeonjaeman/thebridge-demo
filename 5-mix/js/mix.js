@@ -359,10 +359,10 @@
     gsap.from($$('svg', box), { yPercent: 105, ease: 'power2.out', stagger: 0.12, duration: 0.6, scrollTrigger: { trigger: box, start: 'top 98%', end: 'bottom 88%', scrub: 0.5 } });
   }
 
-  titles();
-  logoZoom();
-  processMotion();
-  chain();
+  if ($('#titles')) titles();
+  if ($('.zoom')) logoZoom();
+  if ($('#globe')) processMotion();
+  if ($('#chain')) chain();
 
   /* 모바일 메뉴가 열려 있는 동안 헤더 색 */
   new MutationObserver(function () { $('#top').classList.toggle('is-menu', $('#drawer').classList.contains('is-open')); })

@@ -175,6 +175,13 @@
 .fan__txt b{font-family:var(--font-en);font-size:15px;letter-spacing:.1em;color:#7fdcc8}
 .fan__txt h3{margin-top:8px;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.03em}
 .fan__txt p{margin-top:10px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.8)}
+@media (min-width:1101px){
+  .fan{overflow:visible;scroll-snap-type:none}
+  .fan li{flex:1 1 0;width:auto;min-width:0;aspect-ratio:auto;height:clamp(420px,56vh,560px)}
+  .fan__txt{left:24px;right:24px;bottom:28px}
+  .fan__txt h3{font-size:clamp(19px,1.55vw,24px)}
+  .fan__txt p{font-size:15px}
+}
 
 /* PROCESS: 타임라인 */
 .tl{height:320vh;background:#03231f!important;color:#fff}

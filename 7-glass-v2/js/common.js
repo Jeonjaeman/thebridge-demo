@@ -86,11 +86,13 @@
       anims.push(v.animate([{ objectPosition: '50% 50%' }, { objectPosition: pos }], o));
       timers.push(setTimeout(function () { root.classList.add('is-opening', 'is-covered'); }, 2100));
       timers.push(setTimeout(ready, 2400));
+      // 메인 영상은 로고 영상이 자리 잡은 뒤에 받는다. 같이 받으면 로고 영상 시작이 밀린다
+      timers.push(setTimeout(function () { var hv = $('#heroVideo'); if (hv) { hv.preload = 'auto'; hv.load(); } }, 900));
       timers.push(setTimeout(finish, 6500));   // 중간에 끊겨도 갇히지 않게
     });
     v.addEventListener('ended', function () { finish(); });
     v.addEventListener('error', skip);
-    timers.push(setTimeout(skip, 3500));       // 느린 회선이면 기다리지 않는다
+    timers.push(setTimeout(skip, 4500));       // 느린 회선이면 기다리지 않는다
     var go = function () { if (introOver) return; var p = v.play(); if (p && p.catch) p.catch(skip); };
     if (v.readyState >= 4) go(); else v.addEventListener('canplaythrough', go, { once: true });
     v.load();

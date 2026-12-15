@@ -153,7 +153,9 @@
         im.src = src + ('00' + (i + 1)).slice(-3) + '.webp'; imgs[i] = im;
       })(i);
     }
-    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '150% 0px' }).observe(sec);
+    TB.introEnd(function () { // 로고 영상이 끝난 뒤에 받는다
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '150% 0px' }).observe(sec);
+    });
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', size);
     size();

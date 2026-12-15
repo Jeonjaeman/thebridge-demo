@@ -67,7 +67,6 @@
       if (!shown) v.style.opacity = 0;
       anims.forEach(function (a) { a.cancel(); });
       if (TB.lenis) TB.lenis.start();
-      try { sessionStorage.setItem('tb7intro', '1'); } catch (e) {}
       ready();
       endFns.forEach(function (f) { f(); });
       var bye = v.animate([{ opacity: shown ? 1 : 0 }, { opacity: 0 }], { duration: fast ? 220 : 450, easing: 'ease-in-out', fill: 'forwards' });
@@ -175,35 +174,46 @@
     return out;
   };
 
-  /* ---------- 푸터 점 장식 ---------- */
+  /* ---------- 푸터 장식: 가는 선 다발이 다리처럼 휘어 천천히 비틀리며 흐른다 ---------- */
   (function () {
-    var cv = $('#footDots');
+    var cv = $('#footLines');
     if (!cv) return;
-    var ctx = cv.getContext('2d'), W, H, dpr, pts = [], t0 = 0, vis = false;
+    var ctx = cv.getContext('2d'), W, H, dpr, raf = 0, vis = false, grad = [], N, SEG = 56;
+    function mix(a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(','); }
     function size() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      pts = [];
-      var n = Math.round(W / 9);
-      for (var i = 0; i < n; i++) {
-        var u = Math.random();
-        pts.push({ x: W * (0.15 + 0.85 * Math.pow(u, 0.7)), y: H * (1 - Math.pow(Math.random(), 1.6) * (0.25 + u * 0.75)), r: 0.8 + Math.pow(Math.random(), 3) * 5, p: Math.random() * 6.28, s: 0.4 + Math.random() * 0.9, c: Math.random() < 0.25 ? '#006359' : '#3ecfa8' });
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      N = W < 700 ? 24 : 38; grad = [];
+      for (var i = 0; i < N; i++) { // 왼쪽은 글이 있으니 투명하게 시작한다
+        var c = mix([62, 207, 168], [0, 99, 89], i / (N - 1)), a = i % 6 ? 0.42 : 0.8, g = ctx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, 'rgba(' + c + ',0)'); g.addColorStop(0.22, 'rgba(' + c + ',' + a * 0.25 + ')');
+        g.addColorStop(0.6, 'rgba(' + c + ',' + a + ')'); g.addColorStop(1, 'rgba(' + c + ',' + a * 0.8 + ')');
+        grad.push(g);
       }
     }
-    function draw(t) {
+    function draw(s) { // s: 초
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      pts.forEach(function (p) {
-        var k = RM ? 0.7 : 0.55 + 0.45 * Math.sin(t * 0.001 * p.s + p.p);
-        ctx.globalAlpha = 0.25 + 0.75 * k; ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y + (RM ? 0 : Math.sin(t * 0.0006 * p.s + p.p) * 6), p.r * (0.7 + 0.3 * k), 0, 6.2832); ctx.fill();
-      });
+      for (var i = 0; i < N; i++) {
+        var v = i / (N - 1) * 2 - 1;
+        ctx.beginPath();
+        for (var k = 0; k <= SEG; k++) {
+          var u = k / SEG;
+          var mid = 0.9 - 0.44 * Math.sin(Math.PI * Math.min(1, u * 0.86 + 0.02))             // 다리 모양의 큰 곡선
+            + 0.045 * Math.sin(u * 4.2 - s * 0.34) + 0.02 * Math.sin(u * 8.5 + s * 0.23);
+          var open = 0.235 * Math.cos(u * 4.6 - s * 0.26 + v * 0.55) * (0.45 + 0.55 * u);      // 벌어졌다 모이는 폭
+          var y = (mid + open * v + 0.012 * Math.sin(u * 11 + i * 0.5 + s * 0.5)) * H;
+          if (k) ctx.lineTo(u * W, y); else ctx.moveTo(0, y);
+        }
+        ctx.strokeStyle = grad[i]; ctx.lineWidth = i % 6 ? 0.8 : 1.2; ctx.stroke();
+      }
     }
-    function loop(t) { if (!vis) { t0 = 0; return; } draw(t); t0 = requestAnimationFrame(loop); }
-    size(); draw(0);
-    window.addEventListener('resize', function () { size(); draw(0); });
+    function loop(t) { if (!vis) { raf = 0; return; } draw(t / 1000 + 4); raf = requestAnimationFrame(loop); }
+    size(); draw(4);
+    var again = function () { if (cv.clientWidth !== W || cv.clientHeight !== H) { size(); draw(performance.now() / 1000 + 4); } };
+    if ('ResizeObserver' in window) new ResizeObserver(again).observe(cv); else window.addEventListener('resize', again);
     if (!RM && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
-      vis = es[0].isIntersecting; if (vis && !t0) t0 = requestAnimationFrame(loop);
+      vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop);
     }).observe(cv);
   })();
 

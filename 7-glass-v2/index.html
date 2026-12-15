@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./css/base.css?v=10">
-<link rel="stylesheet" href="./css/main.css?v=10">
+<link rel="stylesheet" href="./css/base.css?v=17">
+<link rel="stylesheet" href="./css/main.css?v=17">
 <script>
 (function(){var d=document.documentElement,q=location.search;
 var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches&&q.indexOf('motion=1')<0;
 if(rm)d.className+=' rm';
-try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro')))d.className+=' has-intro';}catch(e){}
+if(true&&!rm&&!location.hash){d.className+=' has-intro';if('scrollRestoration' in history)history.scrollRestoration='manual';}
 })();
 </script>
 <noscript><style>[data-up],[data-chars]{opacity:1!important;transform:none!important}</style></noscript>
@@ -130,6 +130,7 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
       <span class="pass__copy"><span class="pass__no en">4</span><strong class="pass__name">협력사 전달</strong><span class="pass__desc">동의 범위에 맞는 협력사에 전용 업무 시스템으로 전달합니다</span><span class="pass__out pass__out--ok"><b>전달</b>모든 확인을 마친 DB</span></span>
     </a></li>
     </ol>
+    <svg class="pass__svg pass__svg--front" id="passFront" aria-hidden="true"></svg>
   </div>
 </section>
 
@@ -269,7 +270,7 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
 </main>
 
 <footer class="footer">
-  <canvas class="footer__dots" id="footDots" aria-hidden="true"></canvas>
+  <canvas class="footer__lines" id="footLines" aria-hidden="true"></canvas>
   <div class="container footer__in">
     <a class="logo logo--foot" href="./" aria-label="THE BRIDGE 홈">
       <svg class="logo__mark"><use href="#logo-mark"/></svg>
@@ -298,7 +299,7 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="./js/common.js?v=10"></script>
-<script src="./js/main.js?v=10"></script>
+<script src="./js/common.js?v=17"></script>
+<script src="./js/main.js?v=17"></script>
 </body>
 </html>

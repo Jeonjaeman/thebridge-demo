@@ -25,13 +25,13 @@
   })();
 
   /* ---------- 2. 사업 영역: 유리 다리와 동의서 흐름 ----------
-     다리는 판과 판 사이에만 그린다. 동의서는 다리를 건너 판으로 들어가고,
-     확인되지 않은 것은 판을 나온 뒤 다리 아래로 떨어진다 */
+     한 번에 한 가지만 움직인다. 단계마다 번호가 켜지고, 걸러진 동의서가 떨어진 뒤,
+     통과한 동의서가 다리를 건너 다음 번호를 켠다. 4번까지 가면 잠시 쉬고 1번부터 다시 시작한다 */
   (function () {
-    var sec = $('#biz'), svg = $('#passSvg'), steps = $$('.pass__step', sec), isles = $$('.pass__isle img', sec);
+    var sec = $('#biz'), svg = $('#passSvg'), front = $('#passFront'), steps = $$('.pass__step', sec), isles = $$('.pass__isle img', sec);
     // 그림 안에서 다리가 닿는 자리(가로, 세로 비율): 들어오는 쪽, 나가는 쪽. 모바일은 위아래로 잇는다
     var IN = [null, [0.2, 0.56], [0.2, 0.58], [0.3, 0.55]], OUT = [[0.8, 0.54], [0.8, 0.46], [0.8, 0.5], null];
-    var segs = [], toks = [], vis = false, raf = 0, last = 0, defs, SP = 78;
+    var segs = [], vis = false, raf = 0, last = 0;
     function box(el) { // 움직임(transform)을 뺀 제자리
       var x = 0, y = 0, n = el, host = svg.parentNode;
       while (n && n !== host) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
@@ -56,60 +56,57 @@
         svg.appendChild(g);
         segs.push({ x1: x1, y1: y1, dx: dx, dy: dy, L: L });
       }
-      toks.forEach(function (t) { svg.appendChild(t.el); });
     }
-    function token() {
+    function token(bad) {
       var g = mk('g', { 'class': 'pass__tok' });
-      g.appendChild(mk('rect', { x: -11, y: -14, width: 22, height: 28, rx: 3, fill: '#fff', stroke: '#006359', 'stroke-width': 1.4 }));
+      g.appendChild(mk('rect', { x: -11, y: -14, width: 22, height: 28, rx: 3, fill: '#fff', stroke: bad ? '#8b9693' : '#006359', 'stroke-width': 1.4 }));
       g.appendChild(mk('path', { d: 'M-6 -7H6M-6 -2H6', stroke: '#b9c9c6', 'stroke-width': 1.6, fill: 'none' }));
-      var mark = mk('path', { d: '', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' });
-      g.appendChild(mark); svg.appendChild(g);
-      return { el: g, mark: mark, seg: 0, s: 0, bad: false, wait: 0, fall: 0 };
+      g.appendChild(mk('path', { d: bad ? 'M-4 4L4 10M4 4L-4 10' : 'M-5 7L-1 10L6 3', stroke: bad ? '#5f6b68' : '#0e9388', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' }));
+      g.style.opacity = 0; front.appendChild(g);
+      return { el: g };
     }
-    function put(t, seg, bad, wait) {
-      t.seg = seg; t.s = 0; t.bad = bad; t.wait = wait; t.fall = 0;
-      t.mark.setAttribute('d', bad ? 'M-4 4L4 10M4 4L-4 10' : 'M-5 7L-1 10L6 3');
-      t.mark.setAttribute('stroke', bad ? '#5f6b68' : '#0e9388');
-      t.el.firstChild.setAttribute('stroke', bad ? '#8b9693' : '#006359');
-      t.el.style.opacity = 0;
+    // 한 단계의 시간표(초): 번호 켜짐 → 걸러진 동의서 낙하 → 통과한 동의서가 다리를 건넘
+    var LIT = 0.45, OFF = 1.0, GO = 1.15, STAGE = LIT + OFF + GO, REST = 2.4, t = 0, now = -1, good, bad;
+    function mark(n, out) { // n 번째까지 켜고, 지금 단계만 살짝 띄운다
+      steps.forEach(function (e, i) {
+        e.classList.toggle('is-lit', i <= n); e.classList.toggle('is-now', i === n); e.classList.toggle('is-out', i === n && out);
+      });
     }
-    function lit(i) { var e = steps[i]; e.classList.add('is-lit'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('is-lit'); }, 900); }
-    var count = [1, 0, 2];
-    function step(t, dt) {
-      if (t.wait > 0) { t.wait -= dt; return; }
-      var g = segs[t.seg]; if (!g) return;
-      if (!t.s) lit(t.seg);
-      if (t.bad && t.s > g.L * 0.5) { // 다리 아래로 떨어짐
-        t.fall += dt; var f = t.fall / 0.95;
-        if (f >= 1) { put(t, t.seg, false, 0.9); return; }
-        t.el.style.opacity = 1 - f * f;
-        t.el.setAttribute('transform', 'translate(' + (g.x1 + g.dx * 0.5 + 26 * f).toFixed(1) + ' ' + (g.y1 + g.dy * 0.5 + 120 * f * f).toFixed(1) + ') rotate(' + (70 * f).toFixed(1) + ')');
-        return;
-      }
-      t.s += SP * dt;
-      var u = t.s / g.L;
-      if (u >= 1) { // 판에 들어가면 다음 다리에서 다시 나온다. 세 장에 한 장은 걸러진다
-        t.el.style.opacity = 0;
-        if (t.seg === 2) lit(3);
-        count[t.seg]++; put(t, t.seg, count[t.seg] % 3 === 1, 0.8 + t.seg * 0.15); return;
-      }
-      t.el.style.opacity = Math.min(1, u * 6, (1 - u) * 6);
-      t.el.setAttribute('transform', 'translate(' + (g.x1 + g.dx * u).toFixed(1) + ' ' + (g.y1 + g.dy * u - 8).toFixed(1) + ')');
+    function at(tok, x, y, r, o) { tok.el.style.opacity = o; tok.el.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ') scale(' + (mobile() ? 1 : 1.3) + ')'); }
+    function reset() { t = 0; now = -1; mark(-1); good.el.style.opacity = bad.el.style.opacity = 0; }
+    function frame(dt) {
+      t += dt;
+      if (t >= STAGE * 3 + REST) reset();
+      var n = Math.min(3, Math.floor(t / STAGE)), k = t - n * STAGE, g = segs[n], out = n < 3 && k > LIT && k < LIT + OFF, key = n * 2 + (out ? 1 : 0);
+      if (key !== now) { now = key; mark(n, out); }
+      if (out) {
+        var b = (k - LIT) / OFF, u = 0.36 * Math.min(1, b / 0.4), f = Math.max(0, (b - 0.4) / 0.6);
+        var m = mobile(); // 세로로 이어진 모바일에서는 옆으로 빠져야 다음 단계로 들어가는 것처럼 보이지 않는다
+        at(bad, g.x1 + g.dx * u + (m ? -62 : 20) * f, g.y1 + g.dy * u - 8 + (m ? 34 : 120) * f * f, (m ? -50 : 55) * f, Math.min(1, b * 8) * (1 - f * f * f));
+      } else bad.el.style.opacity = 0;
+      if (n < 3 && k >= LIT + OFF) {
+        var v = smooth((k - LIT - OFF) / GO);
+        at(good, g.x1 + g.dx * v, g.y1 + g.dy * v - 8, 0, Math.min(1, v * 8, (1 - v) * 8));
+      } else good.el.style.opacity = 0;
     }
-    function loop(now) {
-      if (!vis) { raf = 0; last = 0; return; }
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
-      toks.forEach(function (t) { step(t, dt); });
-      raf = requestAnimationFrame(loop);
+    function loop(ms) {
+      if (!vis) { raf = 0; last = 0; reset(); return; } // 다시 보일 때는 1번부터
+      var dt = last ? Math.min(0.05, (ms - last) / 1000) : 0; last = ms;
+      frame(dt); raf = requestAnimationFrame(loop);
     }
+    function start() { if (vis && shown && !raf) raf = requestAnimationFrame(loop); }
+    var shown = false;
     build();
     if ('ResizeObserver' in window) new ResizeObserver(build).observe(svg.parentNode); else window.addEventListener('resize', build);
-    if (RM) { sec.classList.add('is-in'); steps[3].classList.add('is-lit'); return; }
-    for (var i = 0; i < 3; i++) { var t = token(); put(t, i, false, 1.2 + i * 0.8); toks.push(t); }
+    if (RM) { sec.classList.add('is-in'); steps.forEach(function (e) { e.classList.add('is-lit'); }); return; }
+    good = token(false); bad = token(true);
     TB.introReady(function () {
-      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe($('#passList'));
-      // 화면 밖에서는 멈춘다
-      new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(loop); }).observe(svg.parentNode);
+      new IntersectionObserver(function (es, o) {
+        if (!es[0].isIntersecting) return;
+        o.disconnect(); sec.classList.add('is-in');
+        setTimeout(function () { shown = true; start(); }, 1700); // 판과 다리가 다 나타난 뒤에 시작
+      }, { rootMargin: '0px 0px -25% 0px' }).observe($('#passList'));
+      new IntersectionObserver(function (es) { vis = es[0].isIntersecting; start(); }).observe(svg.parentNode);
     });
   })();
 

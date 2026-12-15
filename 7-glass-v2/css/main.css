@@ -53,17 +53,21 @@
 .pass__isle img{width:100%;height:auto;transition:transform .5s var(--ease)}
 .pass__copy{display:block;padding:14px 8px 0 0;opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(.25s + var(--i)*.22s)}
 .pass.is-in .pass__copy{opacity:1;transform:none}
-.pass__no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand);font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,70,62,.14);transition:background .35s,color .35s}
+.pass__no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand);font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,70,62,.14);transition:background .35s,color .35s,box-shadow .35s}
 .pass__step.is-lit .pass__no{background:var(--brand);color:#fff}
+.pass__step.is-now .pass__no{box-shadow:0 0 0 6px rgba(62,207,168,.28)}
+.pass__step.is-now .pass__isle img{transform:translateY(-8px)}
 .pass__name{display:block;margin-top:14px;font-size:clamp(24px,2vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.045em}
 .pass__desc{display:block;margin-top:8px;max-width:17em;text-wrap:balance;font-size:clamp(16px,1.15vw,18px);font-weight:500;line-height:1.55;color:var(--gray-800)}
 .pass__out{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:600;color:var(--gray-600)}
 .pass__out b{flex:none;padding:3px 9px;border-radius:99px;background:#dde3e3;color:#4c5856;font-size:13px;font-weight:700}
+.pass__out b{transition:background .3s,color .3s}
+.pass__step.is-out .pass__out b{background:#3d4947;color:#fff}
 .pass__out--ok{color:var(--brand)}
 .pass__out--ok b{background:var(--brand);color:#fff}
 @media (hover:hover){.pass__step a:hover img{transform:translateY(-8px)}.pass__step a:hover .pass__name{color:var(--brand)}}
-.pass__deck{fill:none;stroke-linecap:butt}
-.pass__tok{opacity:0}
+.pass__svg--front{z-index:4}
+.pass__tok{filter:drop-shadow(0 4px 6px rgba(0,60,52,.22))}
 .rm .pass__isle,.rm .pass__copy{opacity:1;transform:none;transition:none}
 
 /* ---------- 3. 스크롤 프레임 ---------- */

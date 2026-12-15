@@ -1,0 +1,144 @@
+/* 더브릿지 7번 시안 공통: 토큰, 헤더, 인트로, 플로팅, 푸터 */
+:root{
+  --brand:#006359; --deep:#013e3a; --mint:#3ecfa8; --mint2:#8fe9d2; --m1:#0e9388; --m2:#3ecfa8;
+  --ink:#0c1413; --gray-800:#1b2423; --gray-600:#5b6765; --gray-400:#6f7b79; --line:rgba(0,0,0,.12); --bg:#f3f5f5;
+  --head-h:81px; --wrap:1520px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  --font-en:"Lexend Exa","Pretendard Variable",Pretendard,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.25,.46,.45,.94); --ease-io:cubic-bezier(.76,0,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;line-height:1.5;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;transition:background-color .8s var(--ease)}
+body.is-dark{background:#011d1a}
+body.is-lock{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
+img,video,canvas,svg{display:block;max-width:100%}
+svg{width:1em;height:1em}
+.en{font-family:var(--font-en);letter-spacing:-.03em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100001;padding:10px 16px;background:#000;color:#fff;border-radius:4px;transition:top .2s}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--m1);outline-offset:3px}
+.container{position:relative;width:100%;max-width:var(--wrap);margin:0 auto;padding:0 40px}
+.pc{display:inline}.mo{display:none}
+
+/* 등장: 아래에서 위로 */
+[data-up]{opacity:0;transform:translate3d(0,48px,0);transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);transition-delay:var(--d,0s)}
+[data-up].is-in{opacity:1;transform:none}
+.rm [data-up]{opacity:1;transform:none;transition:none}
+
+/* 버튼: 왼쪽에서 색이 차오름 */
+.btn{position:relative;z-index:0;display:inline-flex;align-items:center;gap:14px;height:50px;padding:0 20px;overflow:hidden;isolation:isolate;background:var(--brand);color:#fff;font-size:15px;font-weight:500;transition:color .35s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);transform:scaleX(0);transform-origin:left center;transition:transform .4s ease}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn--line{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn--line::before{background:var(--brand)}
+.btn--white{background:#fff;color:#000}
+@media (hover:hover){.btn:hover::before{transform:scaleX(1)}.btn:hover svg{transform:translateX(4px)}.btn--line:hover{color:#fff}.btn--white:hover{color:#fff}}
+
+/* ---------- 헤더 ---------- */
+.header{position:fixed;left:0;top:0;width:100%;z-index:500;background:transparent;transition:background-color .55s var(--ease),transform .5s var(--ease),color .4s}
+.header.is-scroll{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.is-home .header:not(.is-scroll){background:rgba(255,255,255,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.has-intro:not(.is-opening) .is-home .header{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.header.is-hide{transform:translateY(-100%)}
+.header__in{display:flex;align-items:center;height:var(--head-h);max-width:none;padding:0 40px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+.logo__mark{width:52px;height:20px;color:var(--brand)}
+.logo__word{font-family:var(--font-en);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.gnb{display:flex;gap:44px;margin-left:auto;margin-right:auto;padding-left:40px}
+.gnb a{position:relative;font-size:17px;font-weight:600;line-height:var(--head-h);color:var(--ink)}
+.gnb a::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:left center;transition:transform .35s var(--ease)}
+.gnb a.is-current::after{transform:scaleX(1)}
+@media (hover:hover){.gnb a:hover::after{transform:scaleX(1)}}
+.header__side{display:flex;align-items:center;gap:14px}
+.login{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:600;transition:background .3s,color .3s}
+.login svg{width:15px;height:15px}
+@media (hover:hover){.login:hover{background:var(--deep);color:#fff}}
+.burger{display:none;position:relative;width:38px;height:38px}
+.burger span{position:absolute;left:8px;right:8px;height:2px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:22px}
+.burger[aria-expanded=true] span:nth-child(1){top:18px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:18px;transform:rotate(-45deg)}
+body.is-dark .header:not(.is-scroll){color:#fff}
+.drawer{position:fixed;inset:0;z-index:450;background:#fff;padding:calc(var(--head-h) + 24px) 20px 32px;display:flex;flex-direction:column;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease-io),visibility 0s .6s}
+.drawer.is-open{visibility:visible;clip-path:inset(0);transition:clip-path .6s var(--ease-io)}
+.drawer nav{display:flex;flex-direction:column}
+.drawer nav a{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:24px;font-weight:700}
+.drawer nav b{font-family:var(--font-en);font-size:12px;font-weight:500;color:var(--m1)}
+.drawer__login{margin-top:auto;height:54px;background:#000;color:#fff;font-size:16px;font-weight:600}
+
+/* ---------- 플로팅 ---------- */
+.float{position:fixed;right:0;top:50%;z-index:400;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:10px;transition:opacity .4s}
+.float__contact{display:flex;flex-direction:column;align-items:center;gap:12px;width:38px;padding:18px 0 14px;background:var(--brand);color:#fff;border-radius:8px 0 0 8px;transition:background .3s}
+.float__contact span{writing-mode:vertical-rl;font-size:14px;font-weight:600;letter-spacing:.02em}
+.float__contact svg{width:16px;height:16px;transform:rotate(90deg)}
+.float__top{width:36px;height:36px;margin-right:1px;background:#fff;border:1px solid #000;display:grid;place-items:center;opacity:0;visibility:hidden;transition:background .3s,color .3s,opacity .3s,visibility .3s}
+.float__top.is-on{opacity:1;visibility:visible}
+.float__top svg{width:16px;height:16px;transform:rotate(-90deg)}
+@media (hover:hover){.float__contact:hover{background:var(--deep)}.float__top:hover{background:#000;color:#fff}}
+
+/* ---------- 인트로: 메인 장면 위에서 로고가 만들어져 헤더로 올라감 ---------- */
+.intro{position:fixed;inset:0;z-index:600;pointer-events:none;display:none}
+.has-intro .intro{display:block}
+.has-intro body{overflow:hidden}
+.intro__logo{position:absolute;height:auto;color:var(--brand);fill:currentColor;overflow:visible;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 14px 22px rgba(0,70,62,.22))}
+.intro__logo g{opacity:0}
+.header .logo__word,.gnb,.header__side{transition:opacity .7s var(--ease)}
+.has-intro .header .logo__mark{opacity:0}
+.has-intro:not(.is-opening) :is(.header .logo__word,.gnb,.header__side,.float){opacity:0}
+
+/* ---------- 푸터 ---------- */
+.footer{position:relative;z-index:2;background:#fff;padding:80px 0 44px;overflow:hidden}
+.footer__dots{position:absolute;right:0;bottom:0;width:min(46vw,640px);height:300px;pointer-events:none}
+.footer__in{position:relative}
+.logo--foot .logo__mark{width:70px;height:27px}
+.logo--foot .logo__word{font-size:22px}
+.footer__cols{display:flex;gap:120px;margin-top:34px}
+.footer__info{display:grid;gap:9px;font-size:15px;color:var(--gray-800)}
+.footer__info div{display:flex;gap:10px}
+.footer__info dt{flex:none;width:52px;font-weight:600;color:var(--gray-600)}
+.footer__links{display:grid;gap:10px;align-content:start;font-size:15px}
+.footer__links li{padding-bottom:8px;border-bottom:1px solid var(--line);min-width:180px}
+.footer__links b{font-weight:700}
+.footer__copy{margin-top:44px;font-family:var(--font-en);font-size:11px;color:var(--gray-400);letter-spacing:0}
+
+.toast{position:fixed;left:50%;bottom:34px;z-index:900;transform:translate(-50%,20px);padding:14px 22px;background:#000;color:#fff;font-size:15px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 40px);text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1180px){
+  .gnb{gap:28px;padding-left:24px}.gnb a{font-size:15px}
+}
+@media (max-width:1024px){
+  :root{--head-h:64px}
+  .header__in,.container{padding:0 20px}
+  .gnb,.login{display:none}
+  .burger{display:block}
+  .header__side{margin-left:auto}
+  .float__contact{width:40px;padding:14px 0 12px}.float__contact span{font-size:12px}
+  .float__top{width:36px;height:36px;margin-right:2px}
+  .footer{padding:56px 0 36px}
+  .footer__cols{flex-direction:column;gap:28px}
+  .pc{display:none}.mo{display:inline}
+}
+@media (max-width:540px){
+  .logo__mark{width:44px;height:17px}.logo__word{font-size:15px}
+  .footer__dots{width:80vw;height:200px;opacity:.6}
+  .float{top:auto;bottom:18px;transform:none}
+  .float__contact{display:none}
+}
+@media (prefers-reduced-motion:reduce){html:not([class*="rm"]) *{scroll-behavior:auto}}
+
+/* ---------- 구역 제목 ---------- */
+.sec-head{padding:120px 0 56px;text-align:center}
+.sec-head__label{font-size:17px;font-weight:700;color:var(--brand);letter-spacing:-.02em}
+.sec-head__title{margin-top:12px;font-size:clamp(32px,3.5vw,56px);font-weight:700;line-height:1.28;letter-spacing:-.045em}
+.sec-head__text{margin-top:16px;font-size:clamp(16px,1.3vw,20px);font-weight:500;color:var(--gray-600)}
+@media (max-width:1024px){.sec-head{padding:84px 0 34px}.sec-head__label{font-size:15px}}

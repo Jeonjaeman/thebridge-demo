@@ -6,9 +6,11 @@
 .visual__scene{position:absolute;left:0;top:0;width:100%;height:100vh;height:100svh;min-height:680px;transform-origin:0 0;transform:translate(19%,0) scale(.81);will-change:transform;
   -webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 24%),linear-gradient(0deg,transparent 2%,#000 18%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 1%,#000 24%),linear-gradient(0deg,transparent 2%,#000 18%);mask-composite:intersect}
-.visual__scene video,.visual__soft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
-.visual__soft{opacity:0}
-.has-intro .visual__soft{opacity:1}
+.visual__scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.visual__scene .visual__intro{display:none}
+.has-intro .visual__intro,.visual__intro.is-leaving{display:block}
+.has-intro #heroVideo{opacity:0}
+.has-intro.is-covered #heroVideo{opacity:1}
 .visual__in{position:relative;z-index:2;min-height:max(100vh,680px);min-height:max(100svh,680px);display:flex;flex-direction:column;padding-top:var(--head-h);padding-bottom:34px}
 .visual__copy{margin:auto 0;padding:24px 0;max-width:590px}
 .visual__eyebrow{font-size:clamp(15px,1.2vw,19px);font-weight:700;color:var(--brand)}
@@ -35,54 +37,34 @@
 .visual__pause.is-paused i:last-child{display:none}
 .rm .visual__copy>*,.rm .pillars{opacity:1;transform:none;transition:none}
 
-/* ---------- 2. 사업 영역 ---------- */
-.prd{position:relative;height:clamp(520px,calc(100vh - var(--head-h)),920px);overflow:hidden;color:#fff;background:#dfe6e5}
-.prd__stage{position:absolute;inset:0;opacity:0;transition:opacity .6s}
-.prd.is-full .prd__stage{opacity:1}
-.prd__bg{position:absolute;inset:0;opacity:0;transition:opacity .55s var(--ease)}
-.prd__bg.is-on{opacity:1}
-.prd__bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s linear}
-.prd__bg.is-on img{transform:scale(1)}
-.prd__stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,48,45,.06) 0%,rgba(1,48,45,.12) 34%,rgba(1,38,35,.9) 68%,rgba(1,32,30,.97) 100%)}
-.prd__list{position:relative;z-index:2;display:flex;height:100%}
-.prd__item{position:relative;flex:1 1 25%;min-width:0}
-.prd__item+.prd__item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(255,255,255,.55);z-index:3;transform:scaleY(0);transform-origin:top;transition:transform 1.2s var(--ease-io) .9s}
-.prd.is-open .prd__item+.prd__item::before{transform:scaleY(1)}
-.prd__panel{position:absolute;inset:0;overflow:hidden;transform:scale(.56);transition:transform 1.5s var(--ease-io);transition-delay:calc(var(--i,0) * .12s);background:transparent}
-.prd.is-open .prd__panel{transform:scale(1)}
-.prd__thumb{position:absolute;inset:0;transition:opacity .6s}
-.prd__thumb img{width:100%;height:100%;object-fit:cover}
-.prd__thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,48,45,.06) 0%,rgba(1,48,45,.12) 34%,rgba(1,38,35,.9) 68%,rgba(1,32,30,.97) 100%)}
-.prd.is-full .prd__thumb{opacity:0}
-.prd__copy{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,2.3vw,44px) clamp(84px,13vh,128px);transition:transform .6s var(--ease)}
-.prd__step{display:block;margin-bottom:8px;font-size:15px;font-weight:500;color:var(--mint2)}
-.prd__name{display:block;font-size:clamp(26px,2.5vw,42px);font-weight:700;line-height:1.2;letter-spacing:-.045em;opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease-out) 1.1s,transform .9s var(--ease-out) 1.1s}
-.prd.is-open .prd__name{opacity:1;transform:none}
-.prd__info{opacity:0;transition:opacity .8s 1.3s}
-.prd.is-open .prd__info{opacity:1}
-.prd__desc{margin-top:14px;font-size:clamp(16px,1.2vw,19px);font-weight:500;line-height:1.6}
-.prd__tag{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:12px;font-size:15px;color:var(--mint2)}
-.prd__more{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:600;opacity:0;transition:opacity .45s}
-.prd__more svg{width:16px;height:16px;transition:transform .3s}
-.prd__item.is-on .prd__more{opacity:1}
-@media (hover:hover){.prd__more:hover svg{transform:translateX(5px)}}
-.prd__mark{position:absolute;inset:clamp(18px,2.3vw,44px);bottom:auto;height:46%;top:clamp(26px,5vh,60px);opacity:0;transition:opacity .5s}
-.prd__item.is-on .prd__mark{opacity:1}
-.prd__mark i{position:absolute;width:25px;height:23px;border:3px solid #fff}
-.prd__mark i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
-.prd__mark i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.prd__mark i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
-.prd__mark i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.prd__item.is-on .prd__mark i{animation:markIn .6s var(--ease-out) both}
-@keyframes markIn{from{transform:scale(1.6);opacity:0}to{transform:none;opacity:1}}
-.prd__no{position:absolute;left:0;right:0;bottom:0;z-index:3;height:54px;display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.55);opacity:0;transition:opacity .8s 1.6s;pointer-events:none}
-.prd.is-open .prd__no{opacity:1}
-.prd__rule{flex:1 1 0;height:14px;overflow:hidden;position:relative}
-.prd__rule i{position:absolute;left:0;top:0;width:200%;height:100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 1px,transparent 1px 10px);animation:ruleRoll 20s linear infinite}
-@keyframes ruleRoll{to{transform:translateX(-50%)}}
-.prd__no-txt{flex:none;padding:0 22px;font-size:12px;font-weight:500;letter-spacing:.04em}
-.rm .prd__panel,.rm .prd__name{transform:none;opacity:1;transition:none}
-.rm .prd__rule i{animation:none}
+/* ---------- 2. 사업 영역: 오르막 유리 다리와 네 관문 ----------
+   바탕색은 cut_isles.py 의 BG(238,242,242)와 같아야 그림 바닥이 이어진다 */
+.pass{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0,#eef2f2 150px,#eef2f2 calc(100% - 150px),#fdfefe 100%)}
+.pass__in{padding-top:104px;padding-bottom:90px}
+.pass__head{position:absolute;left:40px;top:104px;z-index:3}
+.pass__head .sec-head__title{font-size:clamp(34px,3.5vw,56px)}
+.pass__head .sec-head__text{max-width:17em}
+.pass__svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+.pass__list{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,3.4vw,64px);--rise:clamp(70px,5.9vw,100px)}
+.pass__step{margin-top:calc((3 - var(--i))*var(--rise))}
+.pass__step a{display:block}
+.pass__isle{position:relative;display:flex;align-items:flex-end;aspect-ratio:806/600;margin:0 -4%;opacity:0;transform:translateY(60px);transition:opacity .8s var(--ease-out),transform .9s var(--ease-out);transition-delay:calc(var(--i)*.22s)}
+.pass.is-in .pass__isle{opacity:1;transform:none}
+.pass__isle img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.pass__copy{display:block;padding:14px 8px 0 0;opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(.25s + var(--i)*.22s)}
+.pass.is-in .pass__copy{opacity:1;transform:none}
+.pass__no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand);font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,70,62,.14);transition:background .35s,color .35s}
+.pass__step.is-lit .pass__no{background:var(--brand);color:#fff}
+.pass__name{display:block;margin-top:14px;font-size:clamp(24px,2vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.045em}
+.pass__desc{display:block;margin-top:8px;max-width:17em;text-wrap:balance;font-size:clamp(16px,1.15vw,18px);font-weight:500;line-height:1.55;color:var(--gray-800)}
+.pass__out{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px;font-weight:600;color:var(--gray-600)}
+.pass__out b{flex:none;padding:3px 9px;border-radius:99px;background:#dde3e3;color:#4c5856;font-size:13px;font-weight:700}
+.pass__out--ok{color:var(--brand)}
+.pass__out--ok b{background:var(--brand);color:#fff}
+@media (hover:hover){.pass__step a:hover img{transform:translateY(-8px)}.pass__step a:hover .pass__name{color:var(--brand)}}
+.pass__deck{fill:none;stroke-linecap:butt}
+.pass__tok{opacity:0}
+.rm .pass__isle,.rm .pass__copy{opacity:1;transform:none;transition:none}
 
 /* ---------- 3. 스크롤 프레임 ---------- */
 .scrub{position:relative;height:420vh;background:#eef1f1}
@@ -263,7 +245,7 @@ body.is-dark .float__top{background:transparent;border-color:#fff;color:#fff}
 @media (max-width:1024px){
   .visual{min-height:0}
   .visual__scene{height:56svh;min-height:380px;transform:none;-webkit-mask-image:linear-gradient(0deg,transparent 4%,#000 34%);mask-image:linear-gradient(0deg,transparent 4%,#000 34%)}
-  .visual__scene video,.visual__soft{object-position:78% 50%}
+  .visual__scene video{object-position:78% 50%}
   .visual__in{min-height:0;padding-top:max(49svh,330px);padding-bottom:20px}
   .visual__copy{margin:0;padding:0 0 30px;max-width:none}
   .visual__sub{margin-top:12px}
@@ -275,23 +257,20 @@ body.is-dark .float__top{background:transparent;border-color:#fff;color:#fff}
   .pillars{grid-template-columns:1fr}
   .pillar{padding:18px 20px}
   .pillar+.pillar::before{left:20px;right:20px;top:0;bottom:auto;width:auto;height:1px}
-  .prd{height:auto;background:transparent}
-  .prd__stage,.prd__no{display:none}
-  .prd__list{flex-direction:column;gap:10px;padding:0 20px}
-  .prd__item{flex:none;height:min(86vw,400px)}
-  .prd__item+.prd__item::before{display:none}
-  .prd__panel{transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease-io)}
-  .prd__item.is-seen .prd__panel{clip-path:inset(0)}
-  .prd.is-full .prd__thumb{opacity:1}
-  .prd__copy{padding:0 22px 24px}
-  .prd__name{opacity:1;transform:none}
-  .prd__info{opacity:1}
-  .prd__more{opacity:1;margin-top:14px}
-  .prd__desc br{display:none}
-  .prd__mark{display:none}
-  .prd__thumb::after{background:linear-gradient(180deg,rgba(1,48,45,.05) 0%,rgba(1,48,45,.15) 22%,rgba(1,38,35,.88) 50%,rgba(1,32,30,.97) 100%)}
+  .pass__in{padding-top:84px;padding-bottom:64px}
+  .pass__head{position:static;margin-bottom:26px}
+  .pass__head .sec-head__text{max-width:none}
+  .pass__list{display:block}
+  .pass__step{margin:0}
+  .pass__step+.pass__step{margin-top:34px}
+  .pass__step a{display:grid;grid-template-columns:minmax(0,43%) 1fr;align-items:center;gap:14px}
+  .pass__isle{margin:0 -4% 0 -8%;aspect-ratio:auto;align-items:center}
+  .pass__copy{padding:0}
+  .pass__no{width:28px;height:28px;font-size:13px}
+  .pass__name{margin-top:8px;font-size:clamp(21px,5.6vw,30px)}
+  .pass__desc{margin-top:6px}
+  .pass__out{margin-top:10px;align-items:flex-start}
   .scrub__bar span{right:auto;left:0}
-  .rm .prd__panel{clip-path:none}
   .scrub{height:360vh}
   .scrub__shade{background:linear-gradient(to top,rgba(255,255,255,.98) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,0) 64%),linear-gradient(to bottom,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 16%)}
   .scrub__in{justify-content:flex-end;padding-bottom:44px}
@@ -333,3 +312,6 @@ body.is-dark .float__top{background:transparent;border-color:#fff;color:#fff}
 @media (min-width:1600px){.visual__scene{transform:translate(26%,0) scale(.8)}}
 /* 밝은 화면으로 돌아올 때 점 구가 남아 보이지 않게 */
 body:not(.is-dark) .faq .faq__bg{opacity:0;transition-duration:.4s}
+/* 사업 영역 다리: 판이 다 올라온 뒤에 나타난다 */
+.pass__svg{opacity:0;transition:opacity .9s var(--ease) 1.1s}
+.pass.is-in .pass__svg{opacity:1}

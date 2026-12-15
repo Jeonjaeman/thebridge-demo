@@ -85,15 +85,10 @@ body.is-dark .header:not(.is-scroll){color:#fff}
 .float__top svg{width:16px;height:16px;transform:rotate(-90deg)}
 @media (hover:hover){.float__contact:hover{background:var(--deep)}.float__top:hover{background:#000;color:#fff}}
 
-/* ---------- 인트로: 메인 장면 위에서 로고가 만들어져 헤더로 올라감 ---------- */
-.intro{position:fixed;inset:0;z-index:600;pointer-events:none;display:none}
-.has-intro .intro{display:block}
+/* ---------- 인트로: 로고 영상이 나오는 동안 머리말을 감춰 둔다 ---------- */
 .has-intro body{overflow:hidden}
-.intro__logo{position:absolute;height:auto;color:var(--brand);fill:currentColor;overflow:visible;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 14px 22px rgba(0,70,62,.22))}
-.intro__logo g{opacity:0}
-.header .logo__word,.gnb,.header__side{transition:opacity .7s var(--ease)}
-.has-intro .header .logo__mark{opacity:0}
-.has-intro:not(.is-opening) :is(.header .logo__word,.gnb,.header__side,.float){opacity:0}
+.header .logo,.gnb,.header__side{transition:opacity .7s var(--ease)}
+.has-intro:not(.is-opening) :is(.header .logo,.gnb,.header__side,.float){opacity:0}
 
 /* ---------- 푸터 ---------- */
 .footer{position:relative;z-index:2;background:#fff;padding:80px 0 44px;overflow:hidden}

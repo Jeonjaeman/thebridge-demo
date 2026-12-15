@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./css/base.css?v=3">
-<link rel="stylesheet" href="./css/main.css?v=3">
+<link rel="stylesheet" href="./css/base.css?v=9">
+<link rel="stylesheet" href="./css/main.css?v=9">
 <script>
 (function(){var d=document.documentElement,q=location.search;
 var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches&&q.indexOf('motion=1')<0;
@@ -20,7 +20,7 @@ if(rm)d.className+=' rm';
 try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro')))d.className+=' has-intro';}catch(e){}
 })();
 </script>
-<noscript><style>[data-up],[data-chars]{opacity:1!important;transform:none!important}.intro{display:none!important}</style></noscript>
+<noscript><style>[data-up],[data-chars]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="is-home">
 
@@ -39,8 +39,6 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
 
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-
-<div class="intro" id="intro" aria-hidden="true"><svg class="intro__logo" id="introLogo" viewBox="0 0 1278 482"><g><path d="M0 437V229A90 90 0 0 1 90 139H225V214H197A107 107 0 0 0 90 321V437A45 45 0 0 1 0 437Z"/><circle cx="130" cy="47" r="47"/></g><g><path d="M258 139H623V214H592.5A107 107 0 0 0 485.5 321V437A45 45 0 0 1 395.5 437V321A107 107 0 0 0 288.5 214H258Z"/><circle cx="440.5" cy="47" r="47"/></g><g><path d="M655 139H1020V214H989.5A107 107 0 0 0 882.5 321V437A45 45 0 0 1 792.5 437V321A107 107 0 0 0 685.5 214H655Z"/><circle cx="837.5" cy="47" r="47"/></g><g><path d="M1278 437V229A90 90 0 0 0 1188 139H1053V214H1081A107 107 0 0 1 1188 321V437A45 45 0 0 0 1278 437Z"/><circle cx="1148" cy="47" r="47"/></g></svg></div>
 
 <header class="header" id="header">
   <div class="container header__in">
@@ -80,11 +78,11 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
 </div>
 
 <main id="main">
-<!-- 1. 메인 비주얼: 손잡은 네 사람에서 카메라가 물러나며 전체 장면이 열림. 왼쪽은 글, 오른쪽은 그림 -->
+<!-- 1. 메인 비주얼: 입체 로고의 네 사람이 손을 잡고, 카메라가 물러나며 전체 장면이 열림(intro.mp4). 왼쪽은 글, 오른쪽은 그림 -->
 <section class="visual" id="home">
   <div class="visual__scene" id="heroScene" aria-hidden="true">
     <video id="heroVideo" muted playsinline loop preload="auto" poster="./assets/hero.jpg"><source src="./assets/hero.mp4" type="video/mp4"></video>
-    <img class="visual__soft" id="heroSoft" src="./assets/hero-soft.jpg" alt="">
+    <video class="visual__intro" id="heroIntro" muted playsinline preload="none" data-poster="./assets/intro.jpg" data-src="./assets/intro.mp4" data-src-m="./assets/intro-m.mp4"></video>
   </div>
   <div class="container visual__in">
     <div class="visual__copy">
@@ -105,74 +103,33 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
   <button type="button" class="visual__pause" id="heroPause" aria-label="배경 영상 멈추기"><i></i><i></i></button>
 </section>
 
-<!-- 2. 사업 영역: 작은 창 4개가 커져 한 화면을 채우고, 올리면 그 영역 그림이 전체로 깔림 -->
-<header class="sec-head"><div class="container">
-  <p class="sec-head__label" data-up>사업 영역</p>
-  <h2 class="sec-head__title" data-up style="--d:.08s">네 단계를 통과한 <br class="mo">DB만 전달합니다</h2>
-  <p class="sec-head__text" data-up style="--d:.16s">한 단계라도 확인되지 않으면 협력사에 배정하지 않습니다.</p>
-</div></header>
-<section class="prd" id="biz" aria-label="사업 영역 네 단계">
-  
-  <div class="prd__stage" aria-hidden="true">
-    <div class="prd__bg"><img src="./assets/biz1.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="prd__bg"><img src="./assets/biz2.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="prd__bg"><img src="./assets/biz3.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="prd__bg"><img src="./assets/biz4.jpg" alt="" loading="lazy" decoding="async"></div>
-  </div>
-  <div class="prd__list" id="prdList">
-    <article class="prd__item"><div class="prd__panel">
-      <div class="prd__thumb" aria-hidden="true"><img src="./assets/biz1.jpg" alt="" loading="lazy" decoding="async"></div>
-      <span class="prd__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <div class="prd__copy">
-        <span class="prd__step en">01</span><h3 class="prd__name">현장 수집</h3>
-        <div class="prd__info">
-          <p class="prd__desc">입주박람회와 오프라인 행사 현장에서 <br>고객이 직접 동의한 정보만 받습니다</p>
-          <ul class="prd__tag"><li>#입주박람회</li><li>#오프라인 행사</li><li>#현장 동의</li></ul>
-        </div>
-        <a class="prd__more" href="./business/#biz1" aria-label="현장 수집 자세히 보기"><span>자세히 보기</span><svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div></article>
-    <article class="prd__item"><div class="prd__panel">
-      <div class="prd__thumb" aria-hidden="true"><img src="./assets/biz2.jpg" alt="" loading="lazy" decoding="async"></div>
-      <span class="prd__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <div class="prd__copy">
-        <span class="prd__step en">02</span><h3 class="prd__name">동의서 검수</h3>
-        <div class="prd__info">
-          <p class="prd__desc">동의서 항목과 동의 범위를 <br>한 장씩 대조해 검수합니다</p>
-          <ul class="prd__tag"><li>#동의서 검수</li><li>#항목 대조</li><li>#검수 기록</li></ul>
-        </div>
-        <a class="prd__more" href="./business/#biz2" aria-label="동의서 검수 자세히 보기"><span>자세히 보기</span><svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div></article>
-    <article class="prd__item"><div class="prd__panel">
-      <div class="prd__thumb" aria-hidden="true"><img src="./assets/biz3.jpg" alt="" loading="lazy" decoding="async"></div>
-      <span class="prd__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <div class="prd__copy">
-        <span class="prd__step en">03</span><h3 class="prd__name">2차 확인</h3>
-        <div class="prd__info">
-          <p class="prd__desc">전화로 본인 여부와 동의 의사를 <br>한 번 더 확인합니다</p>
-          <ul class="prd__tag"><li>#2차 확인</li><li>#본인 확인</li><li>#보유기간 관리</li></ul>
-        </div>
-        <a class="prd__more" href="./business/#biz2" aria-label="2차 확인 자세히 보기"><span>자세히 보기</span><svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div></article>
-    <article class="prd__item"><div class="prd__panel">
-      <div class="prd__thumb" aria-hidden="true"><img src="./assets/biz4.jpg" alt="" loading="lazy" decoding="async"></div>
-      <span class="prd__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <div class="prd__copy">
-        <span class="prd__step en">04</span><h3 class="prd__name">협력사 전달</h3>
-        <div class="prd__info">
-          <p class="prd__desc">확인을 마친 데이터만 전용 업무 <br>시스템으로 협력사에 전달합니다</p>
-          <ul class="prd__tag"><li>#협력사 배정</li><li>#거래처별 계정</li><li>#열람 기록</li></ul>
-        </div>
-        <a class="prd__more" href="./business/#biz3" aria-label="협력사 전달 자세히 보기"><span>자세히 보기</span><svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div></article>
-  </div>
-  <div class="prd__no en" aria-hidden="true">
-    <span class="prd__rule"><i></i></span><span class="prd__rule"><i></i></span><span class="prd__rule"><i></i></span>
-    <span class="prd__no-txt" id="prdNo">01 / 04</span>
-    <span class="prd__rule"><i></i></span><span class="prd__rule"><i></i></span><span class="prd__rule"><i></i></span>
+<!-- 2. 사업 영역: 동의서가 유리 다리를 따라 네 관문을 오르고, 확인되지 않은 동의서는 다리 아래로 떨어진다 -->
+<section class="pass" id="biz" aria-labelledby="passTitle">
+  <div class="container pass__in">
+    <header class="pass__head">
+      <p class="sec-head__label" data-up>사업 영역</p>
+      <h2 class="sec-head__title" id="passTitle" data-up style="--d:.08s">네 단계를 통과한 <br>DB만 전달합니다</h2>
+      <p class="sec-head__text" data-up style="--d:.16s">한 단계라도 확인되지 않으면 협력사에 배정하지 않습니다.</p>
+    </header>
+    <svg class="pass__svg" id="passSvg" aria-hidden="true"></svg>
+    <ol class="pass__list" id="passList">
+    <li class="pass__step" style="--i:0"><a href="./business/#biz1">
+      <span class="pass__isle"><img src="./assets/isle1.webp" alt="" width="806" height="623" loading="lazy" decoding="async"></span>
+      <span class="pass__copy"><span class="pass__no en">1</span><strong class="pass__name">현장 수집</strong><span class="pass__desc">행사 현장에서 고객이 직접 작성한 동의서만 받습니다</span><span class="pass__out"><b>제외</b>동의하지 않은 정보</span></span>
+    </a></li>
+    <li class="pass__step" style="--i:1"><a href="./business/#biz2">
+      <span class="pass__isle"><img src="./assets/isle2.webp" alt="" width="817" height="510" loading="lazy" decoding="async"></span>
+      <span class="pass__copy"><span class="pass__no en">2</span><strong class="pass__name">동의서 검수</strong><span class="pass__desc">필수 항목과 동의 범위를 한 장씩 대조합니다</span><span class="pass__out"><b>제외</b>항목이 빠진 동의서</span></span>
+    </a></li>
+    <li class="pass__step" style="--i:2"><a href="./business/#biz2">
+      <span class="pass__isle"><img src="./assets/isle3.webp" alt="" width="918" height="544" loading="lazy" decoding="async"></span>
+      <span class="pass__copy"><span class="pass__no en">3</span><strong class="pass__name">2차 확인</strong><span class="pass__desc">전화로 본인 여부와 동의 의사를 다시 확인합니다</span><span class="pass__out"><b>제외</b>상담을 원하지 않는 고객</span></span>
+    </a></li>
+    <li class="pass__step" style="--i:3"><a href="./business/#biz3">
+      <span class="pass__isle"><img src="./assets/isle4.webp" alt="" width="916" height="616" loading="lazy" decoding="async"></span>
+      <span class="pass__copy"><span class="pass__no en">4</span><strong class="pass__name">협력사 전달</strong><span class="pass__desc">동의 범위에 맞는 협력사에 전용 업무 시스템으로 전달합니다</span><span class="pass__out pass__out--ok"><b>전달</b>모든 확인을 마친 DB</span></span>
+    </a></li>
+    </ol>
   </div>
 </section>
 
@@ -341,7 +298,7 @@ try{if(true&&!rm&&(q.indexOf('intro=1')>=0||!sessionStorage.getItem('tb7intro'))
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="./js/common.js?v=3"></script>
-<script src="./js/main.js?v=3"></script>
+<script src="./js/common.js?v=9"></script>
+<script src="./js/main.js?v=9"></script>
 </body>
 </html>
